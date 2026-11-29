@@ -356,10 +356,11 @@
     .div-card ul li:last-child { border-bottom: none; }
     .div-card ul li::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); margin-right: 10px; vertical-align: middle; }
     .brands { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .brand-card { min-width: 0; }
     .brand-card p { font-size: .9rem; color: var(--text-muted); line-height: 1.65; }
-    .brand-card h3 { margin-bottom: 8px; }
+    .brand-card h3 { margin-bottom: 8px; min-width: 0; }
     .brand-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
-    .brand-links a { font-family: var(--font-head); font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+    .brand-links a { font-family: var(--font-head); font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); overflow-wrap: anywhere; }
     .brand-links a:hover { color: var(--ink); }
     .svc-card-body p a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 
@@ -1078,6 +1079,7 @@
       <div class="div-card brand-card">
         <h3><span>💻</span> NorthPoint VAs</h3>
         <p>Virtual assistants for admin, operations, and specialist support.</p>
+        <div class="brand-links"><a href="https://northpointvas.com">northpointvas.com</a></div>
       </div>
       <div class="div-card brand-card">
         <h3><span>🎖️</span> Hire Military Talent</h3>
@@ -1091,6 +1093,21 @@
           <a href="https://100xrecruiting.com/">100X Recruiting</a>
           <a href="https://100xjobs.com/">100X Jobs</a>
         </div>
+      </div>
+      <div class="div-card brand-card">
+        <h3><span>💼</span> 100X Jobs</h3>
+        <p>Free for job seekers. We apply for you.</p>
+        <div class="brand-links"><a href="https://100xjobs.com">100xjobs.com</a></div>
+      </div>
+      <div class="div-card brand-card">
+        <h3><span>✉️</span> MyZipApply</h3>
+        <p>The upgrade. Connect with hiring managers and stand out.</p>
+        <div class="brand-links"><a href="https://myzipapply.com">myzipapply.com</a></div>
+      </div>
+      <div class="div-card brand-card">
+        <h3><span>⏱️</span> One Minute Interview Tips</h3>
+        <p>Quick tips to ace your next interview.</p>
+        <div class="brand-links"><a href="https://www.oneminuteinterviewtips.com">oneminuteinterviewtips.com</a></div>
       </div>
     </div>
   </div>
