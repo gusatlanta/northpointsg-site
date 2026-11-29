@@ -113,8 +113,25 @@
     .nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .logo { display: inline-flex; align-items: center; flex-shrink: 0; }
     .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; flex: 1; justify-content: center; }
-    .nav-links a { padding: 8px 11px; border-radius: 8px; font-size: .88rem; font-weight: 500; color: #33415c; transition: color .18s, background .18s; white-space: nowrap; }
-    .nav-links a:hover { color: var(--blue); background: var(--off-white); }
+    .nav-links a, .nav-drop-btn { padding: 8px 11px; border-radius: 8px; font-size: .88rem; font-weight: 500; color: #33415c; transition: color .18s, background .18s; white-space: nowrap; }
+    .nav-links a:hover, .nav-drop-btn:hover, .nav-drop:hover > .nav-drop-btn, .nav-drop.open > .nav-drop-btn { color: var(--blue); background: var(--off-white); }
+    .nav-drop { position: static; }
+    .nav-drop-btn { background: none; border: none; font-family: inherit; cursor: pointer; line-height: inherit; }
+    .insights-menu { display: none; position: absolute; left: 0; right: 0; top: var(--nav-h); background: #fff; color: var(--ink); border-top: 1px solid var(--border); box-shadow: 0 18px 40px rgba(14,34,64,.12); z-index: 30; padding: 28px 24px 32px; text-align: left; }
+    .nav-drop:hover .insights-menu, .nav-drop:focus-within .insights-menu, .nav-drop.open .insights-menu { display: block; }
+    .insights-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
+    .insights-promo img { width: 88px; height: auto; border-radius: 6px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+    .insights-promo p { font-size: .95rem; line-height: 1.55; color: var(--text); margin: 0 0 16px; max-width: 260px; }
+    .insights-links { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 40px; margin: 0; padding: 8px 0 0; }
+    .nav-links .insights-links a { display: block; padding: 9px 0; border-radius: 0; background: none; font-size: .95rem; font-weight: 500; color: var(--ink); }
+    .nav-links .insights-links a:hover { color: var(--blue); background: none; }
+    .mob-insights-btn { display: block; width: 100%; text-align: left; padding: 16px 0; font-size: 1rem; font-weight: 600; color: var(--ink); background: none; border: none; border-bottom: 1px solid var(--border); font-family: inherit; cursor: pointer; }
+    .mob-insights-panel { padding: 8px 0 12px; border-bottom: 1px solid var(--border); }
+    .mob-insights-panel[hidden] { display: none; }
+    .mob-insights-panel img { width: 72px; height: auto; border-radius: 6px; margin: 8px 0 12px; }
+    .mob-insights-panel p { font-size: .92rem; line-height: 1.55; color: var(--text); margin: 0 0 14px; }
+    .mob-nav .mob-insights-panel a.btn { display: inline-flex; margin-bottom: 14px; border-bottom: none; padding: 10px 18px; color: #fff; font-size: .86rem; }
+    .mob-nav .mob-insights-panel .insights-links a { padding: 10px 0; border-bottom: none; font-size: .95rem; font-weight: 500; }
     .nav-ctas { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-size: .86rem; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s, box-shadow .2s, filter .2s; border: 1.5px solid transparent; white-space: nowrap; }
     .btn-outline { background: transparent; color: var(--blue); border-color: var(--border-st); }
@@ -140,7 +157,7 @@
         radial-gradient(520px 320px at 5% 100%, rgba(26,118,167,.35), transparent 70%);
     }
     .hero::after { content: ''; position: absolute; right: -70px; bottom: -90px; width: 430px; height: 510px; background: url('img/np-mark.png') no-repeat center / contain; opacity: .07; pointer-events: none; }
-    .hero-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; position: relative; z-index: 2; }
+    .hero-inner { max-width: 820px; margin: 0 auto; display: block; position: relative; z-index: 2; text-align: center; }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
@@ -151,10 +168,12 @@
     .hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal-light); box-shadow: 0 0 0 4px rgba(111,197,212,.2); }
     h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 600; color: var(--white); margin-bottom: 18px; line-height: 1.08; letter-spacing: -.02em; }
     h1 em { color: var(--teal-light); background: none; -webkit-text-fill-color: currentColor; }
-    .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 28px; max-width: 500px; }
-    .hero h2.hero-follow { color: #fff; font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin: 0 0 10px; letter-spacing: -.02em; }
-    .hero-follow-body { font-size: 1.02rem; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 18px; max-width: 500px; }
-    .hero-phone { margin-top: 22px; font-size: .95rem; color: rgba(255,255,255,.82); }
+    .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,.75); line-height: 1.7; margin: 0 auto 28px; max-width: 560px; }
+    .hero h2.hero-follow { color: #fff; font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin: 8px 0 10px; letter-spacing: -.02em; }
+    .hero-follow-body { font-size: 1.02rem; color: rgba(255,255,255,.75); line-height: 1.7; margin: 0 auto 18px; max-width: 520px; }
+    .hero .db-search { margin: 0 auto 36px; max-width: 720px; text-align: left; background: #fff; flex-direction: row; }
+    .hero-actions { justify-content: center; }
+    .hero-phone { margin-top: 22px; font-size: .95rem; color: rgba(255,255,255,.82); text-align: center; }
     .hero-phone a { color: var(--teal-light); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn-hero { padding: 14px 26px; font-size: .92rem; border-radius: var(--radius); }
@@ -395,7 +414,7 @@
     @media (max-width: 1420px) {
       .nav-inner { gap: 18px; }
       .nav-links { gap: 0; }
-      .nav-links a { padding: 8px 7px; font-size: .84rem; }
+      .nav-links a, .nav-drop-btn { padding: 8px 7px; font-size: .84rem; }
       .nav-ctas { gap: 8px; }
       .nav-ctas .btn { padding: 10px 13px; font-size: .82rem; }
     }
@@ -403,7 +422,6 @@
       .nav-ctas .btn-outline { display: none; }
     }
     @media (max-width: 1040px) {
-      .hero-inner { gap: 44px; }
       .about-grid { gap: 52px; }
       .contact-grid { gap: 44px; }
     }
@@ -415,8 +433,7 @@
     @media (max-width: 900px) {
       :root { --pad-y: 72px; }
       .hero { padding: 64px 24px 68px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-sub { max-width: none; }
+      .hero-sub, .hero-follow-body { max-width: none; }
       /* the live jobs card used to be display:none on phones */
       .hero-visual { display: flex; }
       .services-grid { grid-template-columns: 1fr 1fr; }
@@ -449,24 +466,6 @@
       .section-sub { margin-bottom: 38px; }
       .hero::after { width: 300px; height: 360px; right: -90px; }
     }
-    /* SALARY_GUIDE_HERO_NP_v1: salary guides card at the top of the hero's right column */
-    .np-guide-card { background: #fff; color: var(--ink); border-radius: var(--radius-lg); padding: 20px 22px; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,.14); display: grid; gap: 14px; }
-    .ngc-top { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 16px; align-items: center; }
-    .ngc-covers { position: relative; display: block; width: 118px; height: 100px; }
-    .ngc-covers img { position: absolute; top: 4px; width: 70px; height: auto; border-radius: 5px; box-shadow: 0 10px 22px rgba(14,34,64,.35); }
-    .ngc-covers img:nth-child(1) { left: 0; transform: rotate(-9deg); }
-    .ngc-covers img:nth-child(2) { left: 24px; transform: rotate(-2deg); }
-    .ngc-covers img:nth-child(3) { left: 48px; transform: rotate(6deg); }
-    .ngc-kicker { display: block; font-family: var(--font-head); font-size: .66rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
-    .np-guide-card h2 { font-family: var(--font-head); font-size: 1.25rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin: 0; text-wrap: balance; }
-    .ngc-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .ngc-stats li { background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; text-align: center; }
-    .ngc-stats b { display: block; font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; color: var(--blue-dark); line-height: 1; }
-    .ngc-stats span { display: block; margin-top: 4px; font-size: .7rem; color: var(--text-muted); line-height: 1.2; }
-    .ngc-pick-label { display: block; font-size: .72rem; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
-    .ngc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ngc-chips a { display: inline-block; font-size: .78rem; font-weight: 600; color: #fff; background: var(--grad-brand); padding: 6px 11px; border-radius: 100px; text-decoration: none; transition: filter .18s, transform .18s; }
-    .ngc-chips a:hover { filter: brightness(1.1); transform: translateY(-1px); color: #fff; }
   </style>
   <meta property="og:site_name" content="NorthPoint Search Group">
   <meta property="og:image" content="https://www.northpointsearchgroup.com/img/favicon-512.png">
@@ -626,6 +625,28 @@
       <li><a href="#divisions">Specialties</a></li>
       <li><a href="#process">How We Work</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="nav-drop" id="insightsItem">
+        <button type="button" class="nav-drop-btn" id="insightsBtn" aria-expanded="false" aria-controls="insightsMenu">Insights</button>
+        <div class="insights-menu" id="insightsMenu">
+          <div class="insights-inner">
+            <div class="insights-promo">
+              <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-cover.png" alt="" width="88" height="114">
+              <p>Make smarter decisions with the latest hiring trends and salary data.</p>
+              <a class="btn btn-primary" href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">Get the Salary Guide</a>
+            </div>
+            <ul class="insights-links">
+              <li><a href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">2026 Salary Guide</a></li>
+              <li><a href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">Accounting &amp; Finance</a></li>
+              <li><a href="https://100xworkforce.com/salary-guide/legal" target="_blank" rel="noopener">Legal</a></li>
+              <li><a href="https://100xworkforce.com/salary-guide/marketing" target="_blank" rel="noopener">Marketing</a></li>
+              <li><a href="https://100xworkforce.com/salary-guide/hr-recruiting" target="_blank" rel="noopener">HR &amp; Recruiting</a></li>
+              <li><a href="https://100xworkforce.com/salary-guide/operations-admin" target="_blank" rel="noopener">Operations &amp; Admin</a></li>
+              <li><a href="https://100xworkforce.com/salary-guide/engineering" target="_blank" rel="noopener">Engineering</a></li>
+              <li><a href="https://100xworkforce.com/salary-guide/it" target="_blank" rel="noopener">IT</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
       <li><a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Find a Job</a></li>
     </ul>
     <div class="nav-ctas">
@@ -647,6 +668,24 @@
   <a href="#divisions">Specialties</a>
   <a href="#process">How We Work</a>
   <a href="#contact">Contact</a>
+  <div class="mob-insights">
+    <button type="button" class="mob-insights-btn" id="mobInsightsBtn" aria-expanded="false" aria-controls="mobInsightsPanel">Insights</button>
+    <div class="mob-insights-panel" id="mobInsightsPanel" hidden>
+      <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-cover.png" alt="" width="72" height="93">
+      <p>Make smarter decisions with the latest hiring trends and salary data.</p>
+      <a class="btn btn-primary" href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">Get the Salary Guide</a>
+      <div class="insights-links">
+        <a href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">2026 Salary Guide</a>
+        <a href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">Accounting &amp; Finance</a>
+        <a href="https://100xworkforce.com/salary-guide/legal" target="_blank" rel="noopener">Legal</a>
+        <a href="https://100xworkforce.com/salary-guide/marketing" target="_blank" rel="noopener">Marketing</a>
+        <a href="https://100xworkforce.com/salary-guide/hr-recruiting" target="_blank" rel="noopener">HR &amp; Recruiting</a>
+        <a href="https://100xworkforce.com/salary-guide/operations-admin" target="_blank" rel="noopener">Operations &amp; Admin</a>
+        <a href="https://100xworkforce.com/salary-guide/engineering" target="_blank" rel="noopener">Engineering</a>
+        <a href="https://100xworkforce.com/salary-guide/it" target="_blank" rel="noopener">IT</a>
+      </div>
+    </div>
+  </div>
   <a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Find a Job</a>
   <a href="tel:6787775627">678.777.5627</a>
   <a href="tel:4042500790">404.250.0790</a>
@@ -657,59 +696,27 @@
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-inner">
-    <div>
-      <div class="hero-badge">Parent Brand of Specialty Recruiting Firms Since 2005</div>
-      <h1>Who Do You Need on Your Team?</h1>
-      <p class="hero-sub">Enter a job title to see candidates ready to start across the NorthPoint network.</p>
-      <h2 class="hero-follow">Want us to run the search?</h2>
-      <p class="hero-follow-body">Tell a recruiter what you need, from Temp coverage to a Direct Hire.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-outline btn-hero">Talk to a Recruiter</a>
-      </div>
-      <p class="hero-phone">Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a>.</p>
+    <h1>Who Do You Need on Your Team?</h1>
+    <p class="hero-sub">Enter a job title to see candidates ready to start across the NorthPoint network.</p>
+    <form class="db-search" onsubmit="return npTalentSearch(this)">
+      <input type="text" name="q" id="npq" placeholder="Try Controller, Paralegal, or HR Generalist" aria-label="Search our candidate database">
+      <button type="submit" class="btn btn-primary">Preview Candidates</button>
+    </form>
+    <h2 class="hero-follow">Want us to run the search?</h2>
+    <p class="hero-follow-body">Tell a recruiter what you need, from Temp coverage to a Direct Hire.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-outline btn-hero">Talk to a Recruiter</a>
     </div>
-    <div class="hero-visual">
-      <aside class="np-guide-card" aria-label="Salary Guides 2026">
-        <div class="ngc-top">
-          <div class="ngc-covers" aria-hidden="true">
-            <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-legal-cover.png" alt="" width="70" height="91" loading="eager">
-            <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-hr-recruiting-cover.png" alt="" width="70" height="91" loading="eager">
-            <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-cover.png" alt="" width="70" height="91" loading="eager">
-          </div>
-          <div>
-            <span class="ngc-kicker">New &middot; Salary Guides 2026</span>
-            <h2>What candidates are asking to be paid</h2>
-          </div>
-        </div>
-        <ul class="ngc-stats">
-          <li><b>$95K</b><span>Senior Accountant</span></li>
-          <li><b>$85K</b><span>Paralegal</span></li>
-          <li><b>$85K</b><span>HR Generalist</span></li>
-        </ul>
-        <div class="ngc-pick">
-          <span class="ngc-pick-label">Get your guide</span>
-          <div class="ngc-chips">
-            <a href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">Accounting &amp; Finance</a>
-            <a href="https://100xworkforce.com/salary-guide/legal" target="_blank" rel="noopener">Legal</a>
-            <a href="https://100xworkforce.com/salary-guide/marketing" target="_blank" rel="noopener">Marketing</a>
-            <a href="https://100xworkforce.com/salary-guide/hr-recruiting" target="_blank" rel="noopener">HR &amp; Recruiting</a>
-            <a href="https://100xworkforce.com/salary-guide/operations-admin" target="_blank" rel="noopener">Operations &amp; Admin</a>
-            <a href="https://100xworkforce.com/salary-guide/engineering" target="_blank" rel="noopener">Engineering</a>
-            <a href="https://100xworkforce.com/salary-guide/it" target="_blank" rel="noopener">IT</a>
-          </div>
-        </div>
-      </aside>
-      <div class="now-placing-card" id="nowPlacing">
-        <div class="np-header">
-          <span class="np-label">Current Opportunities</span>
-          <span class="np-badge">Active Searches</span>
-        </div>
-        <div class="np-list" id="npList">
-          <div style="font-size:.8rem;color:#aaa;padding:10px 0;">Loading open positions…</div>
-        </div>
-        <a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener" class="np-footer-link">View all open positions →</a>
-      </div>
-    </div>
+    <p class="hero-phone">Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a>.</p>
+  </div>
+</section>
+
+<!-- Results for the one bench search in the hero. -->
+<section class="section" id="talent-results" style="padding-top:36px;">
+  <div class="section-inner">
+    <div class="about-pills" style="justify-content:center;" id="npChips"></div>
+    <div id="npMeta" style="text-align:center;font-size:.85rem;color:var(--text-muted);margin-top:18px;"></div>
+    <div class="mpc-track" id="npResults" style="display:none;flex-wrap:wrap;width:auto;padding:24px 0 0;animation:none;justify-content:center;max-height:1040px;overflow-y:auto;"></div>
   </div>
 </section>
 
@@ -1098,22 +1105,6 @@
   </div>
 </div>
 
-<!-- LIVE TALENT BROWSER -->
-<section class="section" id="talent-results">
-  <div class="section-inner">
-    <div class="section-tag">Search Our Bench</div>
-    <h2>Every Discipline We Recruit</h2>
-    <p class="section-sub">Search the same database our recruiters work from. R&eacute;sum&eacute;s are blinded &mdash; tell us who you want and we make the introduction.</p>
-    <form class="db-search" onsubmit="return npTalentSearch(this)">
-      <input type="text" name="q" id="npq" placeholder="Try Controller, Paralegal, or HR Generalist" aria-label="Search our candidate database">
-      <button type="submit" class="btn btn-primary">Preview Candidates</button>
-    </form>
-    <div class="about-pills" style="justify-content:center;margin-top:18px;" id="npChips"></div>
-    <div id="npMeta" style="text-align:center;font-size:.85rem;color:var(--text-muted);margin-top:26px;"></div>
-    <div class="mpc-track" id="npResults" style="display:none;flex-wrap:wrap;width:auto;padding:24px 0 0;animation:none;justify-content:center;max-height:1040px;overflow-y:auto;"></div>
-  </div>
-</section>
-
 <!-- EMPLOYER OF RECORD -->
 <div class="band-dark">
   <div class="band-inner">
@@ -1336,6 +1327,39 @@
   hamburger.addEventListener('click', () => mobNav.classList.toggle('open'));
   mobNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobNav.classList.remove('open')));
 
+  /* Insights: hover is CSS. Click toggles it for a tap, including keyboard focus. */
+  const insightsItem = document.getElementById('insightsItem');
+  const insightsBtn = document.getElementById('insightsBtn');
+  if (insightsBtn && insightsItem) {
+    insightsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = insightsItem.classList.toggle('open');
+      insightsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (!insightsItem.contains(e.target)) {
+        insightsItem.classList.remove('open');
+        insightsBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        insightsItem.classList.remove('open');
+        insightsBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  const mobInsightsBtn = document.getElementById('mobInsightsBtn');
+  const mobInsightsPanel = document.getElementById('mobInsightsPanel');
+  if (mobInsightsBtn && mobInsightsPanel) {
+    mobInsightsBtn.addEventListener('click', () => {
+      const open = mobInsightsPanel.hasAttribute('hidden');
+      if (open) mobInsightsPanel.removeAttribute('hidden');
+      else mobInsightsPanel.setAttribute('hidden', '');
+      mobInsightsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
   /* Nav scroll shadow */
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
@@ -1344,11 +1368,12 @@
 
   /* Now Placing widget */
   async function loadNowPlacing() {
+    const list = document.getElementById('npList');
+    if (!list) return;
     try {
       const res  = await fetch('https://100xrecruiting.com/api/public/jobs?limit=4');
       const data = await res.json();
       if (!data.ok || !data.jobs.length) return;
-      const list = document.getElementById('npList');
       const jbUrl = 'https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg';
       list.innerHTML = data.jobs.map(j => `
         <div class="np-job">
@@ -1359,7 +1384,7 @@
           </div>
         </div>`).join('');
     } catch(e) {
-      document.getElementById('npList').innerHTML = '<div style="font-size:.8rem;color:#aaa;padding:8px 0;">See our open positions below →</div>';
+      if (list) list.innerHTML = '<div style="font-size:.8rem;color:#aaa;padding:8px 0;">See our open positions below →</div>';
     }
   }
   loadNowPlacing();
