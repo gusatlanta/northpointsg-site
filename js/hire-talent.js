@@ -157,7 +157,7 @@
     if (String(c.availability || '') === 'immediately') {
       bits += '<div class="ht-line"><span class="ht-now">Available now</span></div>';
     }
-    return '<article class="ht-card"><div class="ht-card-top"><h3>' + esc(c.title || 'Professional') + '</h3>'
+    return '<article class="ht-card"><img class="card-logo" src="/logo.jpg" alt="NorthPoint Search Group" width="168" height="32"><div class="ht-card-top"><h3>' + esc(c.title || 'Professional') + '</h3>'
       + '<label class="ht-pick"><input type="checkbox" data-pick="' + esc(id) + '"' + (picks[id] ? ' checked' : '') + ' aria-label="Select this candidate"></label></div>'
       + '<div class="ht-loc">' + esc(placeLine(c.location)) + '</div>'
       + (bits ? '<div class="ht-rule"></div>' + bits : '') + '</article>';
