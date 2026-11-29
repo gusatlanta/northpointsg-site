@@ -360,6 +360,7 @@
       .mpc-marquee::before, .mpc-marquee::after { display: none; }
     }
     .mpc-card { display: block; width: 292px; flex-shrink: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .card-logo { display: block; height: 32px; width: auto; max-width: 168px; object-fit: contain; object-position: left center; margin: 0 0 10px; background: #fff; }
     .mpc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(42,156,192,.4); }
     .mpc-card-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
     .mpc-avatar { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 600; font-size: .9rem; color: #fff; background: var(--grad-brand); }
@@ -1497,6 +1498,7 @@
     var cta=href?'<span class="mpc-card-cta">View confidential profile &rarr;</span>'
                 :'<span class="mpc-card-cta">Ask us about this candidate &rarr;</span>';
     return open
+      +'<img class="card-logo" src="/logo.jpg" alt="NorthPoint Search Group" width="168" height="32">'
       +'<div class="mpc-card-head"><div class="mpc-avatar">'+initials(c.title)+'</div>'
       +'<div><div class="mpc-card-title">'+esc(c.title||'Professional')+'</div>'
       +'<div class="mpc-card-loc">'+PIN+' '+esc(c.location||'Southeast US')+'</div></div></div>'
