@@ -236,6 +236,21 @@
     .results:not(.is-open) .results-head,
     .results:not(.is-open) .results-countband,
     .results:not(.is-open) .results-body { display: none; }
+    .trends { background: #fff; padding: 72px 24px 56px; }
+    .trends-inner { max-width: 1180px; margin: 0 auto; }
+    .trends h2 { text-align: center; font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 28px; color: var(--ink); }
+    .trends-view { overflow: hidden; }
+    .trends-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
+    .trends-track::-webkit-scrollbar { display: none; }
+    .trend-card { flex: 0 0 280px; scroll-snap-align: start; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); text-decoration: none; color: inherit; }
+    .trend-card img { width: 100%; height: 160px; object-fit: cover; background: var(--light); }
+    .trend-card h3 { margin: 14px 16px 6px; font-size: 1.05rem; font-weight: 700; color: var(--blue); }
+    .trend-card p { margin: 0 16px 16px; font-size: .92rem; color: var(--text-muted); line-height: 1.4; }
+    .trends-progress { height: 3px; background: #e2e8f0; border-radius: 99px; margin: 18px 0 14px; }
+    .trends-progress span { display: block; height: 100%; width: 20%; background: var(--teal); border-radius: 99px; }
+    .trends-arrows { display: flex; justify-content: flex-end; gap: 10px; }
+    .trends-arrows button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-st); background: #fff; color: var(--navy); font-size: 1.1rem; cursor: pointer; }
+    .trends-arrows button:hover { border-color: var(--teal); color: var(--blue); }
     @media (max-width: 800px) {
       .land-inner { grid-template-columns: 1fr; min-height: 0; padding-top: 36px; }
       .land-photo { justify-self: stretch; width: 100%; }
@@ -904,6 +919,62 @@
       <p id="pickLimit" class="pick-limit" hidden>You can select up to 5 candidates.</p>
       <div class="about-pills" id="npChips"></div>
       <div id="npResults" class="results-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIRING TRENDS -->
+<section class="trends" id="hiring-trends" aria-label="Hiring Trends and Insights">
+  <div class="trends-inner">
+    <h2>Hiring Trends and Insights</h2>
+    <div class="trends-view">
+      <div class="trends-track" id="trendsTrack">
+        <a class="trend-card" href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">
+          <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-cover.png" alt="" width="320" height="180">
+          <h3>Salary Guide</h3>
+          <p>Pay ranges hiring managers are seeing for accounting and finance roles.</p>
+        </a>
+        <a class="trend-card" href="https://100xworkforce.com/salary-guide/legal" target="_blank" rel="noopener">
+          <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-legal-cover.png" alt="" width="320" height="180">
+          <h3>Legal Salary Guide</h3>
+          <p>What legal teams are paying for paralegal and attorney support roles.</p>
+        </a>
+        <a class="trend-card" href="/ai-in-recruiting.html">
+          <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" width="320" height="180">
+          <h3>AI in Recruiting</h3>
+          <p>How AI is changing hiring for accounting, finance, and legal teams.</p>
+        </a>
+        <a class="trend-card" href="https://100xworkforce.com/salary-guide/marketing" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" width="320" height="180">
+          <h3>Marketing Salary Guide</h3>
+          <p>Pay context for marketing managers and specialists.</p>
+        </a>
+        <a class="trend-card" href="https://100xworkforce.com/salary-guide/hr-recruiting" target="_blank" rel="noopener">
+          <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-hr-recruiting-cover.png" alt="" width="320" height="180">
+          <h3>HR Salary Guide</h3>
+          <p>What employers are paying HR generalists and recruiting teams.</p>
+        </a>
+        <a class="trend-card" href="https://100xworkforce.com/salary-guide/operations-admin" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" width="320" height="180">
+          <h3>Operations Salary Guide</h3>
+          <p>Pay context for operations and administrative roles.</p>
+        </a>
+        <a class="trend-card" href="https://100xworkforce.com/salary-guide/engineering" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" width="320" height="180">
+          <h3>Engineering Salary Guide</h3>
+          <p>Pay context for engineering roles employers are filling.</p>
+        </a>
+        <a class="trend-card" href="https://100xworkforce.com/salary-guide/it" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" width="320" height="180">
+          <h3>IT Salary Guide</h3>
+          <p>Pay context for IT roles on current searches.</p>
+        </a>
+      </div>
+    </div>
+    <div class="trends-progress" aria-hidden="true"><span id="trendsBar"></span></div>
+    <div class="trends-arrows">
+      <button type="button" id="trendsPrev" aria-label="Previous insights">&#8592;</button>
+      <button type="button" id="trendsNext" aria-label="Next insights">&#8594;</button>
     </div>
   </div>
 </section>
@@ -2157,6 +2228,27 @@
       if(n) setTimeout(function(){ n.focus({preventScroll:true}); }, 500);
     });
   }
+  (function(){
+    var track=document.getElementById('trendsTrack'), bar=document.getElementById('trendsBar');
+    var prev=document.getElementById('trendsPrev'), next=document.getElementById('trendsNext');
+    if(!track||!bar) return;
+    function paint(){
+      var max=track.scrollWidth-track.clientWidth;
+      var ratio=max>0 ? track.scrollLeft/max : 0;
+      var width=Math.max(18, Math.round((track.clientWidth/track.scrollWidth)*100));
+      bar.style.width=width+'%';
+      bar.style.marginLeft=(ratio*(100-width))+'%';
+    }
+    function step(dir){
+      var card=track.querySelector('.trend-card');
+      var w=card ? card.getBoundingClientRect().width+18 : 300;
+      track.scrollBy({left: dir*w, behavior:'smooth'});
+    }
+    track.addEventListener('scroll', paint, {passive:true});
+    if(prev) prev.addEventListener('click', function(){ step(-1); });
+    if(next) next.addEventListener('click', function(){ step(1); });
+    paint();
+  })();
   document.querySelectorAll('.rh-field input').forEach(function(inp){
     if(inp.id==='locInput') return;
     inp.addEventListener('input', function(){
