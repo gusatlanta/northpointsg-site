@@ -266,6 +266,7 @@
     .cand-now { display: inline-block; font-size: .75rem; font-weight: 700; color: #0f766e; background: #ecfdf5; border-radius: 999px; padding: 3px 8px; }
     .cand-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; color: var(--text-muted); font-size: .84rem; }
     .cand-row svg { flex: 0 0 auto; margin-top: 2px; color: var(--blue); }
+    .cand .mpc-badges { margin-top: 8px; }
     @media (max-width: 800px) { .results-grid { grid-template-columns: 1fr; } .ready-bar { flex-direction: column; align-items: stretch; } }
     @media (max-width: 600px) { .hero .rh-search { flex-direction: column; align-items: stretch; } .hero .rh-go { width: 100%; } }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -433,7 +434,7 @@
     .social-btn:hover { background: var(--teal); color: #fff; }
 
 
-    /* ── TALENT SPOTLIGHT (marquee of blinded cards) ── */
+    /* ── TALENT SPOTLIGHT (marquee of confidential cards) ── */
     .spotlight { background: var(--white); padding-bottom: 24px; }
     .spot-head { max-width: 1180px; margin: 0 auto 34px; padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
     .spot-head .section-sub { margin-bottom: 0; }
@@ -902,7 +903,6 @@
         <button type="button" class="ready-go" id="connectRecruiter">Connect with recruiter</button>
       </div>
       <p id="pickLimit" class="pick-limit" hidden>You can select up to 5 candidates.</p>
-      <div class="about-pills" id="npChips"></div>
       <div id="npResults" class="results-grid"></div>
     </div>
   </div>
@@ -927,7 +927,7 @@
 
 <!-- SERVICES -->
 <!-- SPOT_EXT_TICKER_v1 (Gus 10-06: candidate spotlights scrolling across our websites).
-     Blinded: no name, employer or school. Feeds from 100xrecruiting.com. -->
+     Confidential: no name, employer or school. Feeds from 100xrecruiting.com. -->
 <div id="hx-spotlights" style="background:#f4f9fb;"></div>
 <script src="https://100xrecruiting.com/static/spotlight_ticker.js?v=1" data-target="hx-spotlights" data-theme="light"
         data-fallback="https://www.northpointsearchgroup.com/#contact" defer></script>
@@ -1015,7 +1015,7 @@
     <div>
       <div class="section-tag">Talent Spotlight</div>
       <h2>Candidates We&rsquo;re Marketing <em>Right Now</em></h2>
-      <p class="section-sub">Professionals we are actively representing. Names are hidden to protect confidentiality &mdash; open any card to read the blinded r&eacute;sum&eacute;.</p>
+      <p class="section-sub">Professionals we are actively representing. Names are hidden to protect confidentiality &mdash; open any card to view the confidential profile.</p>
     </div>
     <a href="#talent" class="btn btn-outline" style="flex-shrink:0;">Browse all talent &rarr;</a>
   </div>
@@ -1271,7 +1271,7 @@
       <div class="feat">
         <div class="feat-ico">&#128269;</div>
         <div>
-          <h3>Browse blinded profiles</h3>
+          <h3>Browse confidential profiles</h3>
           <p>Search by title, skill and location. Nothing to sign up for just to look.</p>
         </div>
       </div>
@@ -1677,7 +1677,7 @@
                  :'<a class="mpc-card" href="#contact" data-ask="'+esc(c.id||'')+'" data-what="'
                    +esc((c.title||'Professional')+', '+(c.location||'Southeast US'))+'">';
     var shut='</a>';
-    var cta=href?'<span class="mpc-card-cta">View blinded r&eacute;sum&eacute; &rarr;</span>'
+    var cta=href?'<span class="mpc-card-cta">View confidential profile &rarr;</span>'
                 :'<span class="mpc-card-cta">Ask us about this candidate &rarr;</span>';
     return open
       +'<div class="mpc-card-head"><div class="mpc-avatar">'+initials(c.title)+'</div>'
@@ -1714,22 +1714,8 @@
   });
 
   /* 2. The bench - one search endpoint, every discipline. BENCH_RESUME_LINK_v1:
-        each result carries resume_url, which opens that candidate's blinded
-        résumé; a card without one still asks about the candidate. */
-  var CHIPS=['Controller','Staff Accountant','Paralegal','Project Manager',
-             'Marketing Manager','Human Resources','Executive Assistant',
-             'Revenue Cycle'];
-  var chipBox=document.getElementById('npChips');
-  if(chipBox){
-    chipBox.innerHTML=CHIPS.map(function(c){
-      return '<button type="button" class="pill" data-q="'+esc(c)+'">'+esc(c)+'</button>';
-    }).join('');
-    chipBox.addEventListener('click',function(e){
-      var b=e.target.closest('[data-q]'); if(!b) return;
-      document.getElementById('npq').value=b.getAttribute('data-q');
-      run(b.getAttribute('data-q'));
-    });
-  }
+        each result carries resume_url, which opens that candidate's confidential
+        profile; a card without one still asks about the candidate. */
   /* METRO_ATLANTA_BENCH_v1 - the bench lists EVERY metro Atlanta profile, newest
      first: 100 a call, each page appended as it lands, in a scrolling box. The
      API echoes metro:"atlanta" when it applied the filter; without that echo
@@ -1814,33 +1800,64 @@
     if(m) return (m[1]+', '+m[2]).toUpperCase();
     return s.toUpperCase();
   }
-  function textList(c, keys){
-    var i, v, out=[];
-    for(i=0;i<keys.length;i++){
-      v=c[keys[i]];
-      if(Array.isArray(v)) v.forEach(function(x){ if(String(x||'').trim()) out.push(String(x).trim()); });
-      else if(v!=null && String(v).trim() && typeof v!=='object') out.push(String(v).trim());
+  function yearsLabel(v){
+    if(v==null || v==='') return '';
+    if(typeof v==='number' && isFinite(v) && v>=0){
+      var n=Math.round(v);
+      return n===1?'1 year':(n+' years');
     }
+    var s=String(v).trim();
+    if(!s) return '';
+    if(/year/i.test(s)) return s;
+    var n=parseInt(s,10);
+    if(!isFinite(n) || n<0 || String(n)!==s) return '';
+    return n===1?'1 year':(n+' years');
+  }
+  function topSkills(c){
+    var out=[], seen={};
+    (Array.isArray(c.skills)?c.skills:[]).forEach(function(s){
+      var t=String(s||'').trim();
+      var k=t.toLowerCase();
+      if(!t || seen[k] || out.length>=3) return;
+      seen[k]=1; out.push(t);
+    });
     return out;
+  }
+  /* seeker_resumes.role_types is the real job-type field: temp, contract,
+     temp_to_perm (Temp-to-Hire), direct_hire. full_time and part_time are
+     not one of those four tags, so they stay off the card. */
+  var JOB_TAG={
+    temp:'Temp', contract:'Contract',
+    temp_to_perm:'Temp-to-Hire', temp_to_hire:'Temp-to-Hire',
+    direct_hire:'Direct Hire'
+  };
+  function jobTags(c){
+    var raw=c.role_types, parts=[], seen={}, labels=[];
+    if(Array.isArray(raw)) parts=raw;
+    else if(raw!=null && String(raw).trim()) parts=String(raw).split(',');
+    parts.forEach(function(p){
+      var key=String(p||'').trim().toLowerCase().replace(/[\s-]+/g,'_');
+      var label=JOB_TAG[key];
+      if(label && !seen[label]){ seen[label]=1; labels.push(label); }
+    });
+    return labels;
   }
   function resultCard(c){
     var id=String(c.id);
-    var now=String(c.availability||'')==='immediately' ? '<span class="cand-now">Available now</span>' : '';
     var on=picks[id] ? ' checked' : '';
-    var bld='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M6 21V5h12v16"/><path d="M10 9h.01M14 9h.01M10 13h.01M14 13h.01"/></svg>';
-    var cap='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>';
-    var past=textList(c, ['past_titles','previous_titles','prior_titles']);
-    var edu=textList(c, ['education','degree','degrees']);
-    var extra='';
-    if(past.length) extra+='<div class="cand-row">'+bld+'<span>'+esc(past.join(', '))+'</span></div>';
-    if(edu.length) extra+='<div class="cand-row">'+cap+'<span>'+esc(edu.join(', '))+'</span></div>';
-    var stars='';
-    if(typeof c.rating==='number' || typeof c.stars==='number'){
-      stars='<div class="cand-stars">'+esc(String(c.rating!=null?c.rating:c.stars))+'</div>';
-    }
+    var bits='';
+    var yrs=yearsLabel(c.years);
+    if(yrs) bits+='<div class="cand-row"><span>'+esc(yrs)+'</span></div>';
+    var tags='';
+    topSkills(c).forEach(function(s){ tags+='<span class="mpc-badge">'+esc(s)+'</span>'; });
+    jobTags(c).forEach(function(s){ tags+='<span class="mpc-badge">'+esc(s)+'</span>'; });
+    if(tags) bits+='<div class="mpc-badges">'+tags+'</div>';
+    if(String(c.availability||'')==='immediately')
+      bits+='<div class="cand-row"><span class="cand-now">Available now</span></div>';
     return '<article class="cand"><div class="cand-top"><h3>'+esc(c.title||'Professional')+'</h3>'
       +'<label class="cand-pick"><input type="checkbox" data-pick="'+esc(id)+'"'+on+' aria-label="Select this candidate"></label></div>'
-      +'<div class="cand-loc">'+esc(placeLine(c.location))+'</div><div class="cand-rule"></div>'+extra+now+stars+'</article>';
+      +'<div class="cand-loc">'+esc(placeLine(c.location))+'</div>'
+      +(bits?'<div class="cand-rule"></div>'+bits:'')+'</article>';
   }
   function updateHeading(){
     var h=document.getElementById('resultsHeading');

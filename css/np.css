@@ -291,7 +291,7 @@
     .social-btn:hover { background: var(--teal); color: #fff; }
 
 
-    /* ── TALENT SPOTLIGHT (marquee of blinded cards) ── */
+    /* ── TALENT SPOTLIGHT (marquee of confidential cards) ── */
     .spotlight { background: var(--white); padding-bottom: 24px; }
     .spot-head { max-width: 1180px; margin: 0 auto 34px; padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
     .spot-head .section-sub { margin-bottom: 0; }
