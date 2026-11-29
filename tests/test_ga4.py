@@ -10,6 +10,7 @@ import app as site
 # main page lost the tag.
 _MAIN_PAGES = (
     "/",
+    "/hire-talent",
     "/marketing-recruiters.html",
     "/sales-recruiters.html",
     "/hr-recruiters.html",
@@ -30,6 +31,10 @@ def _html_paths():
             full = os.path.join(root, name)
             rel = os.path.relpath(full, site.BASE).replace(os.sep, "/")
             if rel == "index.html":
+                continue
+            # hire-talent.html is served at the clean URL /hire-talent.
+            if rel == "hire-talent.html":
+                paths.append("/hire-talent")
                 continue
             loc = rel[: -len("index.html")] if name == "index.html" else rel
             paths.append("/" + loc)

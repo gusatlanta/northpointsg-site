@@ -1,8 +1,14 @@
+import json
 import os
 import re
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from flask import Flask, Response, abort, redirect, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, redirect, request, send_from_directory
 
 app = Flask(__name__)
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -127,13 +133,190 @@ def sitemap():
             rel = os.path.relpath(full, BASE).replace(os.sep, '/')
             if rel == 'index.html':
                 continue
-            loc = rel[:-len('index.html')] if name == 'index.html' else rel
+            # HIRE_TALENT_PAGE_v1: the file is hire-talent.html; the public URL is /hire-talent.
+            if rel == 'hire-talent.html':
+                loc = 'hire-talent'
+            else:
+                loc = rel[:-len('index.html')] if name == 'index.html' else rel
             urls.append((f"{_site_url()}/{loc}", lastmod(full), 'monthly', '0.8'))
     body = ''.join(f'  <url><loc>{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n'
                    for u, m, c, p in urls)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')
     return Response(xml, mimetype="application/xml")
+
+
+# HIRE_TALENT_PAGE_v1: past titles and education live on the résumé page, which
+# the browser cannot read (the share URL does not send CORS). This route
+# returns only the safe card fields. Names, employers, schools, and pay stay here.
+_EDU_LEVELS = (
+    ('jd', re.compile(r'\bj\.?\s*d\.?(?!\w)|juris doctor', re.I)),
+    ('doctor', re.compile(r'\bph\.?\s*d\.?(?!\w)|\bdoctorate\b|\bdoctor of\b', re.I)),
+    ('mba', re.compile(r'\bm\.?\s*b\.?\s*a\.?(?!\w)|master of business', re.I)),
+    ('master', re.compile(r"\bmasters?\b|\bm\.?\s*s\.?(?!\w)", re.I)),
+    ('bachelor', re.compile(r"\bbachelors?\b|\bb\.?\s*[as]\.?(?!\w)", re.I)),
+    ('assoc', re.compile(r'\bassociates?\b', re.I)),
+    ('hs', re.compile(r'\bhigh school\b|\bged\b', re.I)),
+)
+_EDU_LABELS = {
+    'jd': 'JD',
+    'doctor': 'Doctorate',
+    'mba': 'MBA',
+    'master': 'Masters',
+    'bachelor': 'Bachelors',
+    'assoc': 'Associates',
+    'hs': 'High school',
+}
+_CARD_CACHE = {}
+_CARD_LOCK = threading.Lock()
+
+
+class _ResumeRedirect(HTTPRedirectHandler):
+    """Follow résumé links only while they stay on the recruiting host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        host = (urlparse(newurl).hostname or '').lower()
+        if host != '100xrecruiting.com':
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_RESUME_OPENER = build_opener(_ResumeRedirect)
+
+
+def _education_bits(education) -> list:
+    bits = []
+    if isinstance(education, str):
+        bits.append(education)
+    elif isinstance(education, list):
+        for item in education:
+            if isinstance(item, str):
+                bits.append(item)
+            elif isinstance(item, dict):
+                degrees = item.get('degrees') or item.get('degree') or []
+                if isinstance(degrees, str):
+                    degrees = [degrees]
+                bits.extend(str(d) for d in degrees if d)
+                for key in ('degree_name',):
+                    if item.get(key):
+                        bits.append(str(item[key]))
+    return [b.strip() for b in bits if str(b).strip()]
+
+
+def _best_education(education) -> tuple:
+    blob = ' '.join(_education_bits(education))
+    if not blob:
+        return '', ''
+    for key, pattern in _EDU_LEVELS:
+        if pattern.search(blob):
+            return _EDU_LABELS[key], key
+    return '', ''
+
+
+def _past_titles(data: dict) -> list:
+    found = []
+    seen = set()
+
+    def add(title):
+        text = re.sub(r'\s+', ' ', str(title or '')).strip()
+        key = text.lower()
+        if not text or len(text) > 80 or '@' in text or key in seen:
+            return
+        if not any(ch.isupper() for ch in text):
+            text = re.sub(r'\b[a-z]', lambda m: m.group(0).upper(), text)
+        seen.add(key)
+        found.append(text)
+
+    for job in data.get('work_history') or []:
+        if isinstance(job, dict):
+            add(job.get('title'))
+    if len(found) < 2:
+        for job in data.get('experience') or []:
+            if isinstance(job, dict):
+                add(job.get('title_name') or job.get('title'))
+    return found[:4]
+
+
+def _parse_seeker_extras(html: str) -> dict:
+    marker = 'const SEEKER_EXTRAS = '
+    start = html.find(marker)
+    if start < 0:
+        return {}
+    try:
+        data, _ = json.JSONDecoder().raw_decode(html[start + len(marker):].lstrip())
+    except json.JSONDecodeError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _card_from_html(html: str) -> dict:
+    data = _parse_seeker_extras(html or '')
+    label, key = _best_education(data.get('education'))
+    return {'past_titles': _past_titles(data), 'education': label, 'education_key': key}
+
+
+def _fetch_resume_html(cid: int) -> str:
+    url = f'https://100xrecruiting.com/api/public/candidates/{cid}/resume'
+    # Accept: text/html is refused by the résumé host. A short user agent is allowed.
+    req = Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with _RESUME_OPENER.open(req, timeout=8) as resp:
+        host = (urlparse(resp.geturl()).hostname or '').lower()
+        if host != '100xrecruiting.com':
+            raise URLError('resume host')
+        return resp.read(500_000).decode('utf-8', 'replace')
+
+
+def _load_card(cid: int) -> dict:
+    with _CARD_LOCK:
+        cached = _CARD_CACHE.get(cid)
+    if cached is not None:
+        return {'id': cid, **cached}
+    try:
+        parsed = _card_from_html(_fetch_resume_html(cid))
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError):
+        parsed = {'past_titles': [], 'education': '', 'education_key': ''}
+    else:
+        with _CARD_LOCK:
+            if len(_CARD_CACHE) > 300:
+                _CARD_CACHE.clear()
+            _CARD_CACHE[cid] = parsed
+    return {'id': cid, **parsed}
+
+
+def _hire_talent_redirect():
+    target = '/hire-talent'
+    qs = request.query_string.decode('utf-8', 'replace')
+    if qs:
+        target += '?' + qs
+    return redirect(target, code=301)
+
+
+@app.route('/hire-talent')
+def hire_talent():
+    return _serve_text('hire-talent.html', 'text/html')
+
+
+@app.route('/hire-talent/')
+@app.route('/hire-talent.html')
+def hire_talent_alias():
+    return _hire_talent_redirect()
+
+
+@app.route('/api/hire-talent/cards')
+def hire_talent_cards():
+    """Past titles and education for up to nine candidates. Nothing else."""
+    ids = []
+    for part in (request.args.get('ids') or '').split(','):
+        part = part.strip()
+        if part.isdigit() and len(part) <= 12:
+            ids.append(int(part))
+        if len(ids) >= 9:
+            break
+    if not ids:
+        return jsonify({'ok': True, 'cards': []})
+    with ThreadPoolExecutor(max_workers=min(6, len(ids))) as pool:
+        cards = list(pool.map(_load_card, ids))
+    return jsonify({'ok': True, 'cards': cards})
 
 
 @app.route('/<path:filename>')
