@@ -54,7 +54,13 @@ class HireTalentPageTest(unittest.TestCase):
         html = response.get_data(as_text=True)
         self.assertIn('href="/hire-talent"', html)
         self.assertNotIn('href="#find-talent"', html)
-        self.assertIn('id="find-talent"', html)
+        self.assertNotIn('href="#talent"', html)
+        self.assertNotIn('href="#talent-results"', html)
+        self.assertNotIn('id="find-talent"', html)
+        self.assertNotIn('id="npq"', html)
+        self.assertNotIn('id="heroFilters"', html)
+        self.assertIn('Request talent', html)
+        self.assertIn('href="#contact"', html)
 
     def test_sitemap_lists_the_clean_url(self):
         response = self.client.get('/sitemap.xml')

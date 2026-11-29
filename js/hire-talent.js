@@ -365,36 +365,64 @@
     }
     return once(8);
   }
+  function titlesFrom(d, mine) {
+    var rows = [];
+    if (d && Array.isArray(d.titles)) rows = d.titles;
+    else if (d && Array.isArray(d.results)) rows = d.results;
+    else if (d && Array.isArray(d.candidates)) rows = d.candidates;
+    var seen = {};
+    var titles = [];
+    rows.forEach(function (c) {
+      var t = String(c && typeof c === 'object' ? (c.title || c.name || '') : c || '').trim();
+      var k = t.toLowerCase();
+      if (!t || seen[k] || !titleHit(t, mine)) return;
+      seen[k] = 1;
+      titles.push(t);
+    });
+    titles.sort(function (a, b) {
+      var nq = mine.toLowerCase();
+      function score(t) {
+        var x = t.toLowerCase();
+        if (x === nq) return 0;
+        if (x.indexOf(nq) === 0) return 1;
+        return 2;
+      }
+      return score(a) - score(b) || a.length - b.length || a.localeCompare(b);
+    });
+    return titles.slice(0, 8);
+  }
   function fetchSuggest(q) {
     if (suggestCtl) suggestCtl.abort();
     suggestCtl = new AbortController();
     var mine = q;
-    fetchJson(API + '/candidates/search?metro=atlanta&per=40&title=' + encodeURIComponent(q), suggestCtl.signal)
+    var signal = suggestCtl.signal;
+    function fromCandidates() {
+      return fetchJson(API + '/candidates/search?metro=atlanta&per=40&title=' + encodeURIComponent(q), signal)
+        .then(function (d) {
+          if (input.value.trim() !== mine) return;
+          renderSuggest(titlesFrom(d, mine));
+        });
+    }
+    /* search-titles is the dedicated list when it is up. A 405 (or any
+       other failure) falls through to the candidate search with no message. */
+    fetch(API + '/search-titles?q=' + encodeURIComponent(q), { signal: signal })
+      .then(function (r) {
+        if (!r.ok) throw new Error('titles');
+        return r.json();
+      })
       .then(function (d) {
         if (input.value.trim() !== mine) return;
-        var rows = (d && (d.results || d.candidates)) || [];
-        var seen = {};
-        var titles = [];
-        rows.forEach(function (c) {
-          var t = String(c.title || '').trim();
-          var k = t.toLowerCase();
-          if (!t || seen[k] || !titleHit(t, mine)) return;
-          seen[k] = 1;
-          titles.push(t);
-        });
-        titles.sort(function (a, b) {
-          var nq = mine.toLowerCase();
-          function score(t) {
-            var x = t.toLowerCase();
-            if (x === nq) return 0;
-            if (x.indexOf(nq) === 0) return 1;
-            return 2;
-          }
-          return score(a) - score(b) || a.length - b.length || a.localeCompare(b);
-        });
-        renderSuggest(titles.slice(0, 8));
+        var titles = titlesFrom(d, mine);
+        if (!titles.length) throw new Error('titles');
+        renderSuggest(titles);
       })
-      .catch(function (err) { if (err && err.name === 'AbortError') return; });
+      .catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (signal.aborted) return;
+        fromCandidates().catch(function (err2) {
+          if (err2 && err2.name === 'AbortError') return;
+        });
+      });
   }
   function chooseTitle(title) {
     input.value = title;
