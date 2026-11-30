@@ -133,6 +133,10 @@ def sitemap():
             rel = os.path.relpath(full, BASE).replace(os.sep, '/')
             if rel == 'index.html':
                 continue
+            # HIRE_TALENT_RESULTS_v1: search results are not a page of their own (noindex);
+            # the start page /hire-talent is listed instead, as on Staff Financial.
+            if rel == 'hire-talent-results.html':
+                continue
             # HIRE_TALENT_PAGE_v1: the file is hire-talent.html; the public URL is /hire-talent.
             if rel == 'hire-talent.html':
                 loc = 'hire-talent'
@@ -283,28 +287,49 @@ def _load_card(cid: int) -> dict:
     return {'id': cid, **parsed}
 
 
-def _hire_talent_redirect():
-    target = '/hire-talent'
+def _redirect_keeping_query(target: str, code: int = 301):
     qs = request.query_string.decode('utf-8', 'replace')
     if qs:
         target += '?' + qs
-    return redirect(target, code=301)
+    return redirect(target, code=code)
 
 
 @app.route('/hire-talent')
 def hire_talent():
+    # HIRE_TALENT_RESULTS_v1: a search opens its own results page now. Old links
+    # that carry ?title= (the start page used to show results itself) go there.
+    if (request.args.get('title') or '').strip():
+        return _redirect_keeping_query('/hire-talent/results', code=302)
     return _serve_text('hire-talent.html', 'text/html')
 
 
 @app.route('/hire-talent/')
 @app.route('/hire-talent.html')
 def hire_talent_alias():
-    return _hire_talent_redirect()
+    return _redirect_keeping_query('/hire-talent')
+
+
+# HIRE_TALENT_RESULTS_v1: the results page, same as Staff Financial's
+# hire-talent/results but searching sales, marketing and HR titles (field=exec).
+@app.route('/hire-talent/results')
+def hire_talent_results():
+    return _serve_text('hire-talent-results.html', 'text/html')
+
+
+@app.route('/hire-talent/results/')
+@app.route('/hire-talent-results.html')
+def hire_talent_results_alias():
+    return _redirect_keeping_query('/hire-talent/results')
 
 
 @app.route('/api/hire-talent/cards')
 def hire_talent_cards():
-    """Past titles and education for up to nine candidates. Nothing else."""
+    """Past titles and education for up to nine candidates. Nothing else.
+
+    HIRE_TALENT_RESULTS_v1: no page calls this now. The public search returns
+    past_titles and education_level on each card, and the results page reads
+    those. Kept for copies of the old hire-talent.js still cached in browsers.
+    """
     ids = []
     for part in (request.args.get('ids') or '').split(','):
         part = part.strip()

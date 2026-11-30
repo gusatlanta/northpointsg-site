@@ -416,14 +416,17 @@
        button as long as it fits and only drop it when it genuinely can't.
        The number is in the mobile menu, the contact block and the footer. */
     .nav-links a { white-space: nowrap; }
-    @media (max-width: 1420px) {
-      .nav-inner { gap: 18px; }
-      .nav-links { gap: 0; }
-      .nav-links a, .nav-drop-btn { padding: 8px 7px; font-size: .84rem; }
-      .nav-ctas { gap: 8px; }
-      .nav-ctas .btn { padding: 10px 13px; font-size: .82rem; }
-    }
-    @media (max-width: 1010px) {
+    /* NAV_HIRE_TALENT_FIT_v1 (HIRE_TALENT_RESULTS_v1 added Hire Talent to the nav). Measured in a
+       browser: the home nav (three more links than the inner pages) needs about 1,305px in the
+       compact style with the phone button and 1,183px without, and it ran past the 1180px bar
+       even before Hire Talent. So the compact style is used at every width, the home bar may
+       grow to 1320px, the phone button shows from 1321px, and the menu button below 1200px. */
+    .nav-inner { max-width: 1320px; gap: 14px; }
+    .nav-links { gap: 0; }
+    .nav-links a, .nav-drop-btn { padding: 8px 7px; font-size: .84rem; }
+    .nav-ctas { gap: 8px; }
+    .nav-ctas .btn { padding: 10px 13px; font-size: .82rem; }
+    @media (max-width: 1320px) {
       .nav-ctas .btn-outline { display: none; }
     }
     @media (max-width: 1040px) {
@@ -623,6 +626,7 @@
       </span>
     </a>
     <ul class="nav-links">
+      <li><a href="/hire-talent">Hire Talent</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="/executive-search/">Executive Search</a></li>
       <li><a href="#brands">Our Brands</a></li>
@@ -666,6 +670,7 @@
 
 <!-- MOBILE MENU -->
 <div class="mob-nav" id="mobNav">
+  <a href="/hire-talent">Hire Talent</a>
   <a href="#services">Services</a>
   <a href="/executive-search/">Executive Search</a>
   <a href="#brands">Our Brands</a>
