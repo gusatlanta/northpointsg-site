@@ -365,16 +365,19 @@
     /* NAV_HIRE_TALENT_FIT_v1 (HIRE_TALENT_RESULTS_v1 added Hire Talent to the nav). Measured in a
        browser: the roomy link style no longer fits the 1180px bar at any width, so the compact one
        is used everywhere (it needs about 1,125px with the phone button, 1,005px without). The
-       phone button drops at 1160px and the menu button takes over at 1040px. */
-    .nav-inner { gap: 18px; }
+       phone button drops at 1160px and the menu button takes over at 1040px.
+       HIRING_INSIGHTS_MENU_v1 measured again with Hiring Insights added: 1,230px with the phone button,
+       1,108px without. So the bar may grow to 1250px, the phone button drops below 1250px and the
+       menu button takes over at 1130px. */
+    .nav-inner { gap: 18px; max-width: 1250px; }
     .nav-links { gap: 0; }
-    .nav-links a { padding: 8px 7px; font-size: .84rem; }
+    .nav-links a, .nav-drop-btn { padding: 8px 7px; font-size: .84rem; }
     .nav-ctas { gap: 8px; }
     .nav-ctas .btn { padding: 10px 13px; font-size: .82rem; }
-    @media (max-width: 1160px) {
+    @media (max-width: 1249px) {
       .nav-ctas .btn-outline { display: none; }
     }
-    @media (max-width: 1040px) {
+    @media (max-width: 1130px) {
       .nav-links, .nav-ctas { display: none; }
       .hamburger { display: flex; }
     }
@@ -440,3 +443,25 @@
     .ngc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .ngc-chips a { display: inline-block; font-size: .78rem; font-weight: 600; color: #fff; background: var(--grad-brand); padding: 6px 11px; border-radius: 100px; text-decoration: none; transition: filter .18s, transform .18s; }
     .ngc-chips a:hover { filter: brightness(1.1); transform: translateY(-1px); color: #fff; }
+
+    /* HIRING_INSIGHTS_MENU_v1: the home page's Hiring Insights menu on every page (rules copied from index.html) */
+    .nav-drop-btn { border-radius: 8px; font-weight: 500; color: #33415c; transition: color .18s, background .18s; white-space: nowrap; }   /* size: the compact .nav-links a, .nav-drop-btn rule above */
+    .nav-drop-btn:hover, .nav-drop:hover > .nav-drop-btn, .nav-drop.open > .nav-drop-btn { color: var(--blue); background: var(--off-white); }
+    .nav-drop { position: static; }
+    .nav-drop-btn { background: none; border: none; font-family: inherit; cursor: pointer; line-height: inherit; }
+    .insights-menu { display: none; position: absolute; left: 0; right: 0; top: var(--nav-h); background: #fff; color: var(--ink); border-top: 1px solid var(--border); box-shadow: 0 18px 40px rgba(14,34,64,.12); z-index: 30; padding: 28px 24px 32px; text-align: left; }
+    .nav-drop:hover .insights-menu, .nav-drop:focus-within .insights-menu, .nav-drop.open .insights-menu { display: block; }
+    .insights-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
+    .insights-promo img { width: 88px; height: auto; border-radius: 6px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+    .insights-promo p { font-size: .95rem; line-height: 1.55; color: var(--text); margin: 0 0 16px; max-width: 260px; }
+    .insights-links { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 40px; margin: 0; padding: 8px 0 0; }
+    .nav-links .insights-links a { display: block; padding: 9px 0; border-radius: 0; background: none; font-size: .95rem; font-weight: 500; color: var(--ink); }
+    .nav-links .insights-links a:hover { color: var(--blue); background: none; }
+    .nav-links .insights-promo a.btn { display: inline-flex; color: #fff; padding: 10px 18px; font-size: .86rem; font-weight: 600; }   /* HIRING_INSIGHTS_MENU_v1: white text on the blue button (.nav-links a was turning it gray) */
+    .mob-insights-btn { display: block; width: 100%; text-align: left; padding: 16px 0; font-size: 1rem; font-weight: 600; color: var(--ink); background: none; border: none; border-bottom: 1px solid var(--border); font-family: inherit; cursor: pointer; }
+    .mob-insights-panel { padding: 8px 0 12px; border-bottom: 1px solid var(--border); }
+    .mob-insights-panel[hidden] { display: none; }
+    .mob-insights-panel img { width: 72px; height: auto; border-radius: 6px; margin: 8px 0 12px; }
+    .mob-insights-panel p { font-size: .92rem; line-height: 1.55; color: var(--text); margin: 0 0 14px; }
+    .mob-nav .mob-insights-panel a.btn { display: inline-flex; margin-bottom: 14px; border-bottom: none; padding: 10px 18px; color: #fff; font-size: .86rem; }
+    .mob-nav .mob-insights-panel .insights-links a { padding: 10px 0; border-bottom: none; font-size: .95rem; font-weight: 500; }
