@@ -17,5 +17,17 @@
 .faq-item p { margin: 10px 0 0; }
 .link-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 8px 0 20px; }
 .link-list a { display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 600; }
+/* POSITIONS_WE_PLACE_v1: role and category pages. */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.page-hero .btn { padding: 12px 22px; font-size: .9rem; }
+.page-hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
+.page-hero .btn-ghost:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+.places-note { background: var(--off-white); border-left: 3px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; }
+.places-note strong { color: var(--ink); }
+.role-cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 8px 0 24px; }
+.role-cards a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+.role-cards a:hover { border-color: var(--blue); box-shadow: var(--shadow-sm); }
+.role-cards strong { color: var(--ink); font-family: var(--font-head); font-size: 1.02rem; }
+.role-cards span { color: var(--text-muted); font-size: .88rem; line-height: 1.5; }
 .cta-wrap { padding: 0 24px 80px; }
 .cta-wrap .contact-form { max-width: 720px; margin: 0 auto; }

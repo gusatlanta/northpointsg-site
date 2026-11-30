@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NorthPoint Search Group | Executive Recruiting & Staffing | Atlanta, GA</title>
-  <meta name="description" content="NorthPoint Search Group is the parent brand of Staff Financial, LawStaff, MedPoint Partners, IEP Staff, and more. We run executive search for sales, marketing, and HR. Atlanta, since 2005.">
+  <meta name="description" content="NorthPoint Search Group places HR, finance, admin, operations, sales, marketing, paralegal, production and manufacturing talent in Atlanta and nationwide. Since 2005.">
   <link rel="canonical" href="https://www.northpointsearchgroup.com/">
   <meta property="og:title" content="NorthPoint Search Group | Executive Recruiting Atlanta">
-  <meta property="og:description" content="Parent brand of Staff Financial, LawStaff, MedPoint Partners, IEP Staff, Hire Military Talent, and 100X. NorthPoint's own searches cover sales, marketing, and HR.">
+  <meta property="og:description" content="NorthPoint places HR, finance, admin, operations, sales, marketing, paralegal, production and manufacturing talent. Parent brand of Staff Financial, LawStaff, MedPoint Partners and more.">
   <meta property="og:url" content="https://www.northpointsearchgroup.com/">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -263,6 +263,21 @@
     .div-card ul { list-style: none; }
     .div-card ul li { font-size: .84rem; color: var(--text-muted); padding: 7px 0; border-bottom: 1px solid var(--border); line-height: 1.45; }
     .div-card ul li:last-child { border-bottom: none; }
+    /* POSITIONS_WE_PLACE_v1: the Positions We Place grid */
+    .pos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; }
+    .pos-col h3 { font-family: var(--font-head); font-size: 1.3rem; font-weight: 500; color: var(--ink); padding-bottom: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border-st); }
+    .pos-col h3 a { color: inherit; text-decoration: none; }
+    .pos-col h3 a:hover { color: var(--blue); }
+    .pos-col ul { list-style: none; margin: 0; padding: 0; }
+    .pos-col li { padding: 6px 0; font-size: .95rem; color: var(--text-muted); line-height: 1.45; }
+    .pos-col li a { color: var(--text-muted); text-decoration: none; }
+    .pos-col li a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+    .pos-family { margin-top: 44px; font-size: .92rem; color: var(--text-muted); line-height: 1.7; max-width: 760px; }
+    .pos-family a { color: var(--blue-dark); }
+    @media (max-width: 900px) { .pos-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .pos-grid { grid-template-columns: 1fr; gap: 28px; } }
+    .land-roles { margin: -10px 0 26px; max-width: 470px; font-size: .95rem; line-height: 1.55; color: rgba(255,255,255,.78); }
+    .land-roles a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .div-card ul li::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); margin-right: 10px; vertical-align: middle; }
     .brands { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .brand-card { min-width: 0; }
@@ -479,7 +494,7 @@
   <meta property="og:image" content="https://www.northpointsearchgroup.com/img/favicon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="NorthPoint Search Group | Executive Recruiting Atlanta">
-  <meta name="twitter:description" content="Parent brand of Staff Financial, LawStaff, MedPoint Partners, IEP Staff, Hire Military Talent, and 100X. NorthPoint's own searches cover sales, marketing, and HR.">
+  <meta name="twitter:description" content="NorthPoint places HR, finance, admin, operations, sales, marketing, paralegal, production and manufacturing talent. Parent brand of Staff Financial, LawStaff, MedPoint Partners and more.">
   <meta name="twitter:image" content="https://www.northpointsearchgroup.com/img/favicon-512.png">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <script type="application/ld+json">
@@ -493,7 +508,7 @@
       "url": "https://www.northpointsearchgroup.com/",
       "logo": "https://www.northpointsearchgroup.com/img/favicon-512.png",
       "image": "https://www.northpointsearchgroup.com/img/favicon-512.png",
-      "description": "Parent brand of specialty recruiting firms, founded in 2005 in Atlanta. NorthPoint's own searches cover executive search and non-finance roles in sales, marketing, HR, construction, and administrative support. Accounting and finance, at every level including CFO and controller, is Staff Financial Group.",
+      "description": "Atlanta recruiting firm founded in 2005 and parent brand of specialty recruiting firms. NorthPoint places HR, finance and accounting (controllers, bookkeepers, staff accountants), administrative, operations, sales, marketing, paralegal, production and manufacturing, and construction talent, and runs executive search. CFO searches run through Staff Financial Group.",
       "foundingDate": "2005",
       "telephone": ["+1-678-777-5627", "+1-404-250-0790"],
       "email": "info@northpointsg.com",
@@ -533,11 +548,18 @@
       ],
       "knowsAbout": [
         "Executive search",
+        "HR recruiting",
+        "Finance and accounting recruiting",
+        "Controller recruiting",
+        "Bookkeeper recruiting",
+        "Staff accountant recruiting",
+        "Administrative and executive assistant staffing",
+        "Operations recruiting",
         "Sales recruiting",
         "Marketing recruiting",
-        "HR and talent acquisition",
+        "Paralegal recruiting",
+        "Manufacturing and production recruiting",
         "Construction recruiting",
-        "Administrative staffing",
         "Contract and temporary staffing"
       ],
       "hasOfferCatalog": {
@@ -709,6 +731,7 @@
     <div>
       <h1><span class="w-bold">Find the Talent</span><br><span class="w-light">You Need for</span><br><span class="w-bold">Your Team</span></h1>
       <p class="land-sub">Enter a job title to see candidates ready to start across the NorthPoint network.</p>
+      <p class="land-roles">We place HR, finance, admin, operations, sales, marketing, paralegal, production and manufacturing talent. <a href="#divisions">See the positions we place</a></p>
       <div class="land-actions">
         <a class="land-primary" href="/hire-talent">Find talent</a>
         <a class="land-light" href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Find a job</a>
@@ -750,7 +773,7 @@
         <div class="svc-card-overlay"></div>
         <div class="svc-card-body">
           <h3>Executive Search</h3>
-          <p>Senior leaders in sales, marketing, and HR. NorthPoint runs these searches directly. Accounting and finance, including CFO and controller roles, goes to <a href="https://www.stafffinancial.com/">Staff Financial Group</a>.</p>
+          <p>Senior leaders in HR, finance, operations, sales, marketing and manufacturing, from controllers and HR directors to plant managers. NorthPoint runs these searches directly. CFO searches go to <a href="https://www.stafffinancial.com/">Staff Financial Group</a>.</p>
           <a href="/executive-search/" class="svc-link">Learn More →</a>
         </div>
       </div>
@@ -759,7 +782,7 @@
         <div class="svc-card-overlay"></div>
         <div class="svc-card-body">
           <h3>Direct Hire</h3>
-          <p>Sales, marketing, HR, construction, and administrative professionals placed on your payroll. Accounting and finance Direct Hire is <a href="https://www.stafffinancial.com/">Staff Financial Group</a>.</p>
+          <p>HR, finance and accounting, administrative, operations, sales, marketing, paralegal, production, manufacturing and construction professionals placed on your payroll. <a href="#divisions">See the positions we place</a>.</p>
           <a href="#contact" class="svc-link">Learn More →</a>
         </div>
       </div>
@@ -847,13 +870,16 @@
         <h2>Recruiting Built on<br>Relationships, Not Résumés</h2>
         <p>NorthPoint Search Group is the parent company of a family of specialty recruiting firms. Since 2005, that family has been one of the leading recruitment groups in the Southeast.</p>
         <p>We believe in fostering strong partnerships built on trust, integrity, and mutual success. Our approach is deeply rooted in consultation — we take the time to understand the unique requirements and culture of each client before we ever send a résumé.</p>
-        <p>NorthPoint is the parent company. <a href="https://www.stafffinancial.com/">Staff Financial Group</a> handles every accounting and finance role, including CFO and controller. LawStaff, MedPoint Partners, IEP Staff, NorthPoint VAs, Hire Military Talent, and 100X sit in the same family. NorthPoint's own recruiters search for sales, marketing, HR, construction, and administrative talent.</p>
+        <p>NorthPoint's own recruiters place HR, finance and accounting, administrative, operations, sales, marketing, paralegal, production, manufacturing and construction talent. NorthPoint is also the parent company: <a href="https://www.stafffinancial.com/">Staff Financial Group</a> leads CFO and specialized accounting searches, and LawStaff, MedPoint Partners, IEP Staff, NorthPoint VAs, Hire Military Talent, and 100X sit in the same family.</p>
         <div class="about-pills">
           <div class="pill">🏙 Atlanta-based</div>
           <div class="pill">Parent brand</div>
           <div class="pill">Executive search</div>
           <div class="pill">📣 Sales &amp; marketing</div>
           <div class="pill">🤝 HR &amp; recruiting</div>
+          <div class="pill">📊 Finance &amp; accounting</div>
+          <div class="pill">🗂️ Admin &amp; operations</div>
+          <div class="pill">🏭 Manufacturing</div>
           <div class="pill">🏗️ Construction</div>
         </div>
       </div>
@@ -866,7 +892,7 @@
   <div class="section-inner">
     <div class="section-tag">The NorthPoint Family</div>
     <h2>Our Brands</h2>
-    <p class="section-sub">NorthPoint Search Group is the umbrella. Each brand below runs its own work. Accounting and finance, at every level, is Staff Financial Group. NorthPoint's own recruiters search for sales, marketing, HR, and other non-finance roles.</p>
+    <p class="section-sub">NorthPoint Search Group is the umbrella, and each brand below runs its own work. NorthPoint's own recruiters place HR, finance, administrative, operations, sales, marketing, paralegal, production and manufacturing talent.</p>
     <div class="div-grid">
       <div class="div-card brand-card">
         <h3><span>📊</span> Staff Financial Group</h3>
@@ -966,89 +992,90 @@
 </section>
 
 <!-- DIVISIONS -->
+<!-- POSITIONS_WE_PLACE_v1: every position NorthPoint places, each linked to its own page. -->
 <section class="section divisions" id="divisions">
   <div class="section-inner">
-    <div class="section-tag">What NorthPoint Recruits</div>
-    <h2>Our Specialties</h2>
-    <p class="section-sub">These are NorthPoint's own searches: sales, marketing, HR, construction, and administrative roles. Accounting and finance, including healthcare finance and CFO or controller roles, is <a href="https://www.stafffinancial.com/">Staff Financial Group</a>. Legal is <a href="https://www.lawstaffgroup.net/">LawStaff Group</a>.</p>
-    <div class="div-grid">
-      <div class="div-card">
-        <h3><span>📊</span> <a href="https://www.stafffinancial.com/accounting-recruiters/" style="color:inherit;text-decoration:none;">Accounting &amp; Finance</a></h3>
-        <ul>
-          <li>CFO / VP Finance / Controller</li>
-          <li>Accounting Manager / Senior Accountant</li>
-          <li>Financial Analyst / FP&amp;A</li>
-          <li>Tax Manager / Tax Analyst</li>
-          <li>Internal Audit &amp; Compliance</li>
-          <li>AP / AR / Payroll Manager</li>
-          <li>Bookkeeper / Staff Accountant</li>
-        </ul>
+    <div class="section-tag">Our Specialties</div>
+    <h2 id="positions">Positions We Place</h2>
+    <p class="section-sub">NorthPoint Search Group places these positions directly: Direct Hire, contract and temporary, across metro Atlanta, the Southeast and nationwide. Pick a role to see how we recruit for it.</p>
+    <!-- POSITIONS:START (scripts/build_role_pages.py writes this block) -->
+      <div class="pos-grid">
+        <div class="pos-col">
+          <h3><a href="/hr-recruiters.html">HR</a></h3>
+          <ul>
+            <li><a href="/hr-director-recruiters.html">HR Director</a></li>
+            <li><a href="/hr-manager-recruiters.html">HR Manager</a></li>
+            <li><a href="/hr-generalist-recruiters.html">HR Generalist</a></li>
+          </ul>
+        </div>
+        <div class="pos-col">
+          <h3><a href="/finance-recruiters.html">Finance</a></h3>
+          <ul>
+            <li><a href="/controller-recruiters.html">Controller</a></li>
+            <li><a href="/bookkeeper-recruiters.html">Bookkeeper</a></li>
+            <li><a href="/staff-accountant-recruiters.html">Staff Accountant</a></li>
+          </ul>
+        </div>
+        <div class="pos-col">
+          <h3><a href="/administrative-recruiters.html">Admin</a></h3>
+          <ul>
+            <li><a href="/executive-assistant-recruiters.html">Executive Assistant</a></li>
+            <li><a href="/office-coordinator-recruiters.html">Office Coordinator</a></li>
+            <li><a href="/administrative-assistant-recruiters.html">Admin Assistant</a></li>
+          </ul>
+        </div>
+        <div class="pos-col">
+          <h3><a href="/operations-recruiters.html">Operations</a></h3>
+          <ul>
+            <li><a href="/director-of-operations-recruiters.html">Director of Operations</a></li>
+            <li><a href="/operations-manager-recruiters.html">Operations Manager</a></li>
+          </ul>
+        </div>
+        <div class="pos-col">
+          <h3><a href="/sales-recruiters.html">Sales</a></h3>
+          <ul>
+            <li><a href="/sales-director-recruiters.html">Sales Director</a></li>
+            <li><a href="/sales-manager-recruiters.html">Sales Manager</a></li>
+            <li><a href="/account-executive-recruiters.html">Account Executive</a></li>
+          </ul>
+        </div>
+        <div class="pos-col">
+          <h3><a href="/marketing-recruiters.html">Marketing</a></h3>
+          <ul>
+            <li><a href="/marketing-director-recruiters.html">Marketing Director</a></li>
+            <li><a href="/marketing-manager-recruiters.html">Marketing Manager</a></li>
+            <li><a href="/marketing-coordinator-recruiters.html">Marketing Coordinator</a></li>
+          </ul>
+        </div>
+        <div class="pos-col">
+          <h3><a href="/manufacturing-recruiters.html">Production &amp; Manufacturing</a></h3>
+          <ul>
+            <li><a href="/plant-manager-recruiters.html">Plant Manager</a></li>
+            <li><a href="/production-manager-recruiters.html">Production Manager</a></li>
+            <li><a href="/production-supervisor-recruiters.html">Production Supervisor</a></li>
+            <li><a href="/manufacturing-engineer-recruiters.html">Manufacturing Engineer</a></li>
+            <li><a href="/quality-manager-recruiters.html">Quality Manager</a></li>
+          </ul>
+        </div>
+        <div class="pos-col">
+          <h3><a href="/paralegal-recruiters.html">Paralegal &amp; Legal Support</a></h3>
+          <ul>
+            <li><a href="/paralegal-recruiters.html">Paralegal</a></li>
+            <li>Legal Assistant</li>
+          </ul>
+        </div>
+        <div class="pos-col">
+          <h3>Construction</h3>
+          <ul>
+            <li>Project Manager</li>
+            <li>Superintendent</li>
+            <li>Estimator</li>
+            <li>Field Service Technician</li>
+          </ul>
+        </div>
       </div>
-      <div class="div-card">
-        <h3><span>⚖️</span> <a href="https://www.lawstaffgroup.net/" style="color:inherit;text-decoration:none;">Legal</a></h3>
-        <ul>
-          <li>Attorneys</li>
-          <li>Contracts Administrators</li>
-          <li>Paralegals</li>
-          <li>Legal Assistants &amp; Secretaries</li>
-          <li>Litigation Support</li>
-          <li>Legal Billing</li>
-        </ul>
-      </div>
-      <div class="div-card">
-        <h3><span>🏗️</span> Construction</h3>
-        <ul>
-          <li>Project Manager / Superintendent</li>
-          <li>Estimator</li>
-          <li>Project Coordinator</li>
-          <li>Field Service Technicians</li>
-          <li>Electricians &amp; Mechanics</li>
-          <li>Maintenance Technicians</li>
-        </ul>
-      </div>
-      <div class="div-card">
-        <h3><span>🏥</span> <a href="https://www.stafffinancial.com/accounting-recruiters/" style="color:inherit;text-decoration:none;">Healthcare Finance</a></h3>
-        <ul>
-          <li>Healthcare CFO / Controller</li>
-          <li>Revenue Cycle Manager</li>
-          <li>Healthcare Financial Analyst</li>
-          <li>Medical Billing &amp; Coding</li>
-          <li>Compliance Officer</li>
-        </ul>
-      </div>
-      <div class="div-card">
-        <h3><span>📣</span> <a href="/marketing-recruiters.html" style="color:inherit;text-decoration:none;">Marketing</a></h3>
-        <ul>
-          <li>Marketing Director / VP Marketing</li>
-          <li>Marketing Manager</li>
-          <li>Digital Marketing Specialist</li>
-          <li>Brand &amp; Content Manager</li>
-          <li>SEO / Paid Media</li>
-        </ul>
-      </div>
-      <div class="div-card">
-        <h3><span>📈</span> <a href="/sales-recruiters.html" style="color:inherit;text-decoration:none;">Sales</a></h3>
-        <ul>
-          <li>CRO / VP Sales</li>
-          <li>Sales Director</li>
-          <li>Account Executive</li>
-          <li>Business Development</li>
-          <li>Sales Operations</li>
-        </ul>
-      </div>
-      <div class="div-card">
-        <h3><span>🤝</span> <a href="/hr-recruiters.html" style="color:inherit;text-decoration:none;">Administrative &amp; HR</a></h3>
-        <ul>
-          <li>HR Manager / HR Generalist</li>
-          <li>Talent Acquisition Specialist</li>
-          <li>Executive Assistant</li>
-          <li>Office Manager</li>
-          <li>General Office Support</li>
-          <li>Recruiting Professionals</li>
-        </ul>
-      </div>
-    </div>
-
+      <!-- POSITIONS:END -->
+    <p class="pos-family">Also in the NorthPoint family: CFO, tax, audit and healthcare finance searches run through <a href="https://www.stafffinancial.com/">Staff Financial Group</a>, attorney searches through <a href="https://www.lawstaffgroup.net/">LawStaff Group</a>, and clinical healthcare roles through <a href="https://www.medpointpartners.com/">MedPoint Partners</a>.</p>
   </div>
 </section>
 
@@ -1225,13 +1252,16 @@
             <label for="division">Specialty</label>
             <select id="division" name="division">
               <option value="">Select one...</option>
-              <option>Accounting &amp; Finance (Staff Financial)</option>
-              <option>Legal</option>
+              <option>HR &amp; Recruiting</option>
+              <option>Finance &amp; Accounting</option>
+              <option>Administrative / Executive Support</option>
+              <option>Operations</option>
+              <option>Sales</option>
+              <option>Marketing</option>
+              <option>Paralegal / Legal Support</option>
+              <option>Production &amp; Manufacturing</option>
               <option>Construction Project Management</option>
               <option>Healthcare Finance</option>
-              <option>Marketing</option>
-              <option>Administrative / Executive Support</option>
-              <option>HR &amp; Recruiting</option>
               <option>Executive Search (C-Suite / VP / Director)</option>
               <option>Not sure yet — just exploring</option>
             </select>
@@ -1261,7 +1291,7 @@
             <span class="brand-tag">Recruiting Services</span>
           </span>
         </div>
-        <p>Parent brand of the NorthPoint family. Our own searches cover sales, marketing, HR, and other non-finance roles. Building teams that last since 2005.</p>
+        <p>NorthPoint places HR, finance and accounting, administrative, operations, sales, marketing, paralegal, production and manufacturing talent across metro Atlanta and nationwide. Parent brand of the NorthPoint family, building teams that last since 2005.</p>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
@@ -1274,24 +1304,28 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Specialties</h4>
+        <h4>Positions We Place</h4>
         <ul>
-          <li><a href="https://www.stafffinancial.com/">Accounting &amp; Finance</a></li>
-          <li><a href="https://www.lawstaffgroup.net/">Legal</a></li>
-          <li><a href="#divisions">Construction</a></li>
-          <li><a href="https://www.stafffinancial.com/accounting-recruiters/">Healthcare Finance</a></li>
-          <li><a href="/marketing-recruiters.html">Marketing</a></li>
+          <li><a href="/hr-recruiters.html">HR</a></li>
+          <li><a href="/finance-recruiters.html">Finance &amp; Accounting</a></li>
+          <li><a href="/administrative-recruiters.html">Administrative</a></li>
+          <li><a href="/operations-recruiters.html">Operations</a></li>
           <li><a href="/sales-recruiters.html">Sales</a></li>
-          <li><a href="/hr-recruiters.html">HR &amp; Admin</a></li>
+          <li><a href="/marketing-recruiters.html">Marketing</a></li>
+          <li><a href="/manufacturing-recruiters.html">Production &amp; Manufacturing</a></li>
+          <li><a href="/paralegal-recruiters.html">Paralegal</a></li>
+          <li><a href="#divisions">Construction</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Recruiting</h4>
         <ul>
           <li><a href="/executive-search/">Executive Search by City</a></li>
-          <li><a href="/marketing-recruiters.html">Marketing Recruiters</a></li>
-          <li><a href="/sales-recruiters.html">Sales Recruiters</a></li>
-          <li><a href="/hr-recruiters.html">HR &amp; Recruiting</a></li>
+          <li><a href="/controller-recruiters.html">Controller Recruiters</a></li>
+          <li><a href="/hr-director-recruiters.html">HR Director Recruiters</a></li>
+          <li><a href="/director-of-operations-recruiters.html">Operations Director Recruiters</a></li>
+          <li><a href="/plant-manager-recruiters.html">Plant Manager Recruiters</a></li>
+          <li><a href="/executive-assistant-recruiters.html">Executive Assistant Recruiters</a></li>
         </ul>
       </div>
       <div class="footer-col">

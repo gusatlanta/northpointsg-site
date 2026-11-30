@@ -1,6 +1,6 @@
 # NorthPoint Search Group
 
-> NorthPoint Search Group is the parent brand of a family of specialty recruiting firms, founded in 2005 and based in metro Atlanta. NorthPoint's own searches are executive search and Direct Hire for non-finance roles: sales, marketing, HR, construction, and administrative support. Accounting and finance, at every level including CFO and controller, is Staff Financial Group. To start a search, use the Get Started form: https://www.northpointsearchgroup.com/#contact
+> NorthPoint Search Group is a recruiting firm founded in 2005 and based in metro Atlanta, and the parent brand of a family of specialty recruiting firms. NorthPoint places HR, finance and accounting (controllers, bookkeepers, staff accountants), administrative, operations, sales, marketing, paralegal, production and manufacturing, and construction talent, Direct Hire, contract and temporary, and runs executive search. CFO searches run through Staff Financial Group. To start a search, use the Get Started form: https://www.northpointsearchgroup.com/#contact
 
 - Website: https://www.northpointsearchgroup.com/
 - Phone: 678-777-5627 or 404-250-0790
@@ -8,20 +8,31 @@
 - Based in: metro Atlanta, GA; serving the Southeast and clients nationwide
 
 ## Services
-- **Executive Search:** NorthPoint's own director, VP and C-suite searches in sales, marketing, HR and general leadership. Not accounting or finance. Run Direct Hire or retained, often confidentially.
-- **Direct Hire:** non-finance professionals and managers placed on the client's payroll. Accounting and finance Direct Hire is Staff Financial Group.
+- **Executive Search:** NorthPoint's own director, VP and C-suite searches in HR, finance (controllers), operations, sales, marketing, manufacturing and general leadership. CFO searches run through Staff Financial Group. Run Direct Hire or retained, often confidentially.
+- **Direct Hire:** HR, finance and accounting, administrative, operations, sales, marketing, paralegal, production, manufacturing and construction professionals placed on the client's payroll.
 - **Contract & Temp Staffing:** interim talent with Employer of Record back office (payroll, payroll taxes and compliance).
 - **Retained Search:** exclusive engagement for critical hires, backed by a replacement guarantee.
 - **RPO & Project Staffing:** NorthPoint acts as the client's recruiting team, with custom screening and end-to-end hiring.
 
-## NorthPoint's own searches
-- [Hire talent](https://www.northpointsearchgroup.com/hire-talent): preview candidates in the NorthPoint network by job title. Results open at /hire-talent/results?title=Marketing%20Manager (any sales, marketing or HR title), with filters for location, skills, education and years.
+## Positions NorthPoint places
+<!-- POSITIONS:START (scripts/build_role_pages.py writes this block) -->
+NorthPoint places these positions directly (Direct Hire, contract and temporary):
+- **HR & Recruiting** (https://www.northpointsearchgroup.com/hr-recruiters.html): [HR Director](https://www.northpointsearchgroup.com/hr-director-recruiters.html), [HR Manager](https://www.northpointsearchgroup.com/hr-manager-recruiters.html), [HR Generalist](https://www.northpointsearchgroup.com/hr-generalist-recruiters.html)
+- **Finance & Accounting** (https://www.northpointsearchgroup.com/finance-recruiters.html): [Controller](https://www.northpointsearchgroup.com/controller-recruiters.html), [Bookkeeper](https://www.northpointsearchgroup.com/bookkeeper-recruiters.html), [Staff Accountant](https://www.northpointsearchgroup.com/staff-accountant-recruiters.html)
+- **Administrative** (https://www.northpointsearchgroup.com/administrative-recruiters.html): [Executive Assistant](https://www.northpointsearchgroup.com/executive-assistant-recruiters.html), [Office Coordinator](https://www.northpointsearchgroup.com/office-coordinator-recruiters.html), [Administrative Assistant](https://www.northpointsearchgroup.com/administrative-assistant-recruiters.html)
+- **Operations** (https://www.northpointsearchgroup.com/operations-recruiters.html): [Director of Operations](https://www.northpointsearchgroup.com/director-of-operations-recruiters.html), [Operations Manager](https://www.northpointsearchgroup.com/operations-manager-recruiters.html)
+- **Sales** (https://www.northpointsearchgroup.com/sales-recruiters.html): [Sales Director](https://www.northpointsearchgroup.com/sales-director-recruiters.html), [Sales Manager](https://www.northpointsearchgroup.com/sales-manager-recruiters.html), [Account Executive](https://www.northpointsearchgroup.com/account-executive-recruiters.html)
+- **Marketing** (https://www.northpointsearchgroup.com/marketing-recruiters.html): [Marketing Director](https://www.northpointsearchgroup.com/marketing-director-recruiters.html), [Marketing Manager](https://www.northpointsearchgroup.com/marketing-manager-recruiters.html), [Marketing Coordinator](https://www.northpointsearchgroup.com/marketing-coordinator-recruiters.html)
+- **Manufacturing & Production** (https://www.northpointsearchgroup.com/manufacturing-recruiters.html): [Plant Manager](https://www.northpointsearchgroup.com/plant-manager-recruiters.html), [Production Manager](https://www.northpointsearchgroup.com/production-manager-recruiters.html), [Production Supervisor](https://www.northpointsearchgroup.com/production-supervisor-recruiters.html), [Manufacturing Engineer](https://www.northpointsearchgroup.com/manufacturing-engineer-recruiters.html), [Quality Manager](https://www.northpointsearchgroup.com/quality-manager-recruiters.html)
+- **Paralegal & Legal Support**: [Paralegal](https://www.northpointsearchgroup.com/paralegal-recruiters.html)
+- **Construction:** project managers, superintendents, estimators and field service technicians
+<!-- POSITIONS:END -->
+- [Hire talent](https://www.northpointsearchgroup.com/hire-talent): preview candidates in the NorthPoint network by job title. Results open at /hire-talent/results?title=Marketing%20Manager, with filters for location, skills, education and years.
 - [Executive Search by location](https://www.northpointsearchgroup.com/executive-search/)
 - [Marketing Recruiters](https://www.northpointsearchgroup.com/marketing-recruiters.html): CMOs, VPs of Marketing, demand generation, brand, content, SEO and paid media
 - [Sales Recruiters](https://www.northpointsearchgroup.com/sales-recruiters.html): CROs, VPs of Sales, sales directors, account executives, business development, sales operations
 - [HR & Recruiting](https://www.northpointsearchgroup.com/hr-recruiters.html): CHROs, HR directors, HR business partners, generalists, talent acquisition and corporate recruiters
-- Also recruited directly by NorthPoint: construction (project managers, superintendents, estimators, field service) and administrative and executive support roles.
-- Accounting and finance, including healthcare finance, CFO and controller, is not recruited on this site. Those searches go to Staff Financial Group.
+- CFO, tax, audit and healthcare finance searches run through Staff Financial Group. Attorney searches run through LawStaff Group.
 
 ## Executive search locations
 - [Executive Search Firm in Alpharetta, GA](https://www.northpointsearchgroup.com/executive-search/alpharetta-ga.html)
@@ -41,7 +52,7 @@
 ## Our Brands
 NorthPoint Search Group is the parent. Each brand runs its own site.
 
-- [Staff Financial Group](https://www.stafffinancial.com/): all accounting and finance recruiting, every level, including CFO and controller searches. Accounting pages by city: https://www.stafffinancial.com/accounting-recruiters/
+- [Staff Financial Group](https://www.stafffinancial.com/): accounting and finance recruiting, including CFO, tax, audit and FP&A searches. Accounting pages by city: https://www.stafffinancial.com/accounting-recruiters/
 - [LawStaff Group](https://www.lawstaffgroup.net/): legal recruiting and staffing
 - [MedPoint Partners](https://www.medpointpartners.com/): healthcare recruiting and staffing
 - [IEP Staff](https://www.iepstaff.com/): K-12 school therapy and special education staffing
