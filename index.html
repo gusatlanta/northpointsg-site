@@ -125,6 +125,7 @@
     .insights-links { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 40px; margin: 0; padding: 8px 0 0; }
     .nav-links .insights-links a { display: block; padding: 9px 0; border-radius: 0; background: none; font-size: .95rem; font-weight: 500; color: var(--ink); }
     .nav-links .insights-links a:hover { color: var(--blue); background: none; }
+    .nav-links .insights-promo a.btn { display: inline-flex; color: #fff; padding: 10px 18px; font-size: .86rem; font-weight: 600; }   /* HIRING_INSIGHTS_MENU_v1: white text on the blue button (.nav-links a was turning it gray) */
     .mob-insights-btn { display: block; width: 100%; text-align: left; padding: 16px 0; font-size: 1rem; font-weight: 600; color: var(--ink); background: none; border: none; border-bottom: 1px solid var(--border); font-family: inherit; cursor: pointer; }
     .mob-insights-panel { padding: 8px 0 12px; border-bottom: 1px solid var(--border); }
     .mob-insights-panel[hidden] { display: none; }
@@ -442,13 +443,15 @@
        browser: the home nav (three more links than the inner pages) needs about 1,305px in the
        compact style with the phone button and 1,183px without, and it ran past the 1180px bar
        even before Hire Talent. So the compact style is used at every width, the home bar may
-       grow to 1320px, the phone button shows from 1321px, and the menu button below 1200px. */
-    .nav-inner { max-width: 1320px; gap: 14px; }
+       grow to 1320px, the phone button shows from 1321px, and the menu button below 1200px.
+       HIRING_INSIGHTS_MENU_v1 (Insights renamed Hiring Insights) measured again: 1,339px with the
+       phone button, 1,217px without. Bar up to 1360px, phone button from 1360px, menu button below 1230px. */
+    .nav-inner { max-width: 1360px; gap: 14px; }
     .nav-links { gap: 0; }
     .nav-links a, .nav-drop-btn { padding: 8px 7px; font-size: .84rem; }
     .nav-ctas { gap: 8px; }
     .nav-ctas .btn { padding: 10px 13px; font-size: .82rem; }
-    @media (max-width: 1320px) {
+    @media (max-width: 1359px) {
       .nav-ctas .btn-outline { display: none; }
     }
     @media (max-width: 1040px) {
@@ -456,7 +459,7 @@
       .contact-grid { gap: 44px; }
     }
     /* Extra homepage links (Our Brands, About, Contact) overflow beside the phone and Get Started below this width. */
-    @media (max-width: 1199px) {
+    @media (max-width: 1229px) {
       .nav-links, .nav-ctas { display: none; }
       .hamburger { display: flex; }
     }
@@ -664,7 +667,7 @@
       <li><a href="#process">How We Work</a></li>
       <li><a href="#contact">Contact</a></li>
       <li class="nav-drop" id="insightsItem">
-        <button type="button" class="nav-drop-btn" id="insightsBtn" aria-expanded="false" aria-controls="insightsMenu">Insights</button>
+        <button type="button" class="nav-drop-btn" id="insightsBtn" aria-expanded="false" aria-controls="insightsMenu">Hiring Insights</button>
         <div class="insights-menu" id="insightsMenu">
           <div class="insights-inner">
             <div class="insights-promo">
@@ -708,7 +711,7 @@
   <a href="#process">How We Work</a>
   <a href="#contact">Contact</a>
   <div class="mob-insights">
-    <button type="button" class="mob-insights-btn" id="mobInsightsBtn" aria-expanded="false" aria-controls="mobInsightsPanel">Insights</button>
+    <button type="button" class="mob-insights-btn" id="mobInsightsBtn" aria-expanded="false" aria-controls="mobInsightsPanel">Hiring Insights</button>
     <div class="mob-insights-panel" id="mobInsightsPanel" hidden>
       <img src="https://100xworkforce.com/static/marketing/guides/100x-workforce-cover.png" alt="" width="72" height="93">
       <p>Make smarter decisions with the latest hiring trends and salary data.</p>
@@ -1435,7 +1438,7 @@
   hamburger.addEventListener('click', () => mobNav.classList.toggle('open'));
   mobNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobNav.classList.remove('open')));
 
-  /* Insights: hover is CSS. Click toggles it for a tap, including keyboard focus. */
+  /* Hiring Insights: hover is CSS. Click toggles it for a tap, including keyboard focus. */
   const insightsItem = document.getElementById('insightsItem');
   const insightsBtn = document.getElementById('insightsBtn');
   if (insightsBtn && insightsItem) {

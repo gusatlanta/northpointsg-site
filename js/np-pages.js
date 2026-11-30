@@ -7,6 +7,30 @@
   }
   var nav = document.getElementById('navbar');
   if (nav) window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
+  /* HIRING_INSIGHTS_MENU_v1: hover opens it (CSS); a click or tap toggles it, Escape or a click outside closes it.
+     Same behavior as the home page's script. */
+  var ii = document.getElementById('insightsItem'), ib = document.getElementById('insightsBtn');
+  if (ii && ib) {
+    ib.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = ii.classList.toggle('open');
+      ib.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!ii.contains(e.target)) { ii.classList.remove('open'); ib.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { ii.classList.remove('open'); ib.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  var mb = document.getElementById('mobInsightsBtn'), mp = document.getElementById('mobInsightsPanel');
+  if (mb && mp) {
+    mb.addEventListener('click', function () {
+      var open = mp.hasAttribute('hidden');
+      if (open) mp.removeAttribute('hidden'); else mp.setAttribute('hidden', '');
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
   var form = document.getElementById('getStartedForm');
   if (!form) return;
   if (window.HumanCheck) HumanCheck.attach(form);   // HUMAN_CHECK_v1: the "Verify you are human" box (js/human-check.js)
