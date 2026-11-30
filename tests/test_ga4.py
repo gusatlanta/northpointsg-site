@@ -11,6 +11,7 @@ import app as site
 _MAIN_PAGES = (
     "/",
     "/hire-talent",
+    "/hire-talent/results",
     "/marketing-recruiters.html",
     "/sales-recruiters.html",
     "/hr-recruiters.html",
@@ -35,6 +36,10 @@ def _html_paths():
             # hire-talent.html is served at the clean URL /hire-talent.
             if rel == "hire-talent.html":
                 paths.append("/hire-talent")
+                continue
+            # hire-talent-results.html is served at /hire-talent/results.
+            if rel == "hire-talent-results.html":
+                paths.append("/hire-talent/results")
                 continue
             loc = rel[: -len("index.html")] if name == "index.html" else rel
             paths.append("/" + loc)

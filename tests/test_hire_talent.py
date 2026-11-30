@@ -1,5 +1,6 @@
 """The standalone hire-talent page and the safe card fields it shows."""
 
+import os
 import unittest
 from unittest import mock
 
@@ -38,7 +39,7 @@ class HireTalentPageTest(unittest.TestCase):
         self.assertIn('href="/#contact"', html)
         self.assertIn('678-777-5627', html)
         self.assertIn('Need immediate help?', html)
-        self.assertIn('Clear Filters', html)
+        self.assertIn('action="/hire-talent/results"', html)
         self.assertNotIn('blind', html.lower())
 
     def test_aliases_redirect_to_the_clean_url(self):
@@ -47,6 +48,69 @@ class HireTalentPageTest(unittest.TestCase):
             self.addCleanup(response.close)
             self.assertEqual(response.status_code, 301, path)
             self.assertTrue(response.headers['Location'].endswith('/hire-talent?title=Controller'), response.headers['Location'])
+
+    def test_start_page_with_a_title_opens_the_results(self):
+        response = self.client.get('/hire-talent?title=Marketing%20Manager')
+        self.addCleanup(response.close)
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(response.headers['Location'].endswith('/hire-talent/results?title=Marketing%20Manager'),
+                        response.headers['Location'])
+
+    def test_results_page_is_served(self):
+        response = self.client.get('/hire-talent/results?title=Marketing%20Manager')
+        self.addCleanup(response.close)
+        self.assertEqual(response.status_code, 200)
+        html = response.get_data(as_text=True)
+        self.assertIn('id="rsTitle"', html)
+        self.assertIn('id="htProgress"', html)
+        self.assertIn('id="htCount"', html)
+        self.assertIn('Let’s talk about your shortlist', html)
+        self.assertIn('Choose up to five profiles', html)
+        self.assertIn('href="#get-started"', html)
+        self.assertIn('id="getStartedForm"', html)
+        self.assertIn('678-777-5627', html)
+        self.assertIn('Clear Filters', html)
+        for pill in ('loc', 'skills', 'edu', 'years'):
+            self.assertIn(f'data-name="{pill}"', html)
+        self.assertIn('/js/human-check.js', html)
+        self.assertIn('/js/np-pages.js', html)
+        self.assertIn('/js/hire-talent.js', html)
+        self.assertIn('noindex', html)
+        self.assertNotIn('blind', html.lower())
+        self.assertNotIn('lunch', html.lower())
+
+    def test_results_aliases_redirect_to_the_clean_url(self):
+        for path in ('/hire-talent-results.html?title=Sales%20Manager', '/hire-talent/results/?title=Sales%20Manager'):
+            response = self.client.get(path)
+            self.addCleanup(response.close)
+            self.assertEqual(response.status_code, 301, path)
+            self.assertTrue(response.headers['Location'].endswith('/hire-talent/results?title=Sales%20Manager'),
+                            response.headers['Location'])
+
+    def test_search_reads_sales_marketing_and_hr_titles(self):
+        with open(os.path.join(site.BASE, 'js', 'hire-talent.js'), encoding='utf-8') as f:
+            js = f.read()
+        self.assertIn("FIELD = 'exec'", js)
+        self.assertIn("field: FIELD", js)                     # the page loader
+        self.assertIn("'?field=' + FIELD + '&per=20", js)     # the suggestions fallback
+        self.assertIn("'&field=' + FIELD", js)                # the search-titles call
+        self.assertNotIn('af=1', js)                          # Staff Financial's accounting-only flag
+        self.assertNotIn("af: ", js)
+        self.assertNotIn('metro=', js)
+        self.assertIn('toLocaleString', js)                   # comma counts
+
+    def test_every_nav_has_hire_talent(self):
+        for root, dirs, files in os.walk(site.BASE):
+            dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('__pycache__', 'tests')]
+            for name in files:
+                if not name.endswith('.html'):
+                    continue
+                with open(os.path.join(root, name), encoding='utf-8') as f:
+                    html = f.read()
+                nav = html[html.index('class="nav-links"'):html.index('</ul>', html.index('class="nav-links"'))]
+                mob = html[html.index('id="mobNav"'):]
+                self.assertIn('<li><a href="/hire-talent">Hire Talent</a></li>', nav, name)
+                self.assertIn('<a href="/hire-talent">Hire Talent</a>', mob[:600], name)
 
     def test_home_find_talent_leaves_the_page(self):
         response = self.client.get('/')
@@ -68,6 +132,8 @@ class HireTalentPageTest(unittest.TestCase):
         xml = response.get_data(as_text=True)
         self.assertIn('/hire-talent<', xml)
         self.assertNotIn('hire-talent.html', xml)
+        self.assertNotIn('hire-talent-results', xml)
+        self.assertNotIn('hire-talent/results', xml)
 
     def test_card_fields_drop_names_employers_and_schools(self):
         card = site._card_from_html(_SAMPLE)

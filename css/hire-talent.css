@@ -228,3 +228,83 @@ main.ht h1 {
   /* Keep Preview candidates below the list so the open menu does not cover it. */
   .ht-suggest { position: static; margin-top: 8px; max-height: 240px; }
 }
+
+/* HIRE_TALENT_RESULTS_v1: the results page (/hire-talent/results). Same white canvas,
+   filter pills and cards as above, plus the Staff Financial results pieces: the progress
+   bar, the shortlist banner, years, skills and the profile link on each card. */
+main.ht--results { padding: 32px 24px 20px; }
+main.ht--results h1 { max-width: none; margin-bottom: 22px; font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 400; }
+main.ht--results h1 b { font-weight: 700; }
+.ht-results .ht-filters { margin-top: 10px; }
+.ht-pill[hidden] { display: none; }
+.ht-note { margin: 0; font-size: .86rem; color: var(--text-muted); }
+.ht-skill-group { border: 0; margin: 0; padding: 0 0 8px; min-inline-size: 0; }
+.ht-skill-group legend { padding: 0 0 4px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+
+/* SEARCH_PROGRESS_v1: a bar while the search runs. */
+.ht-progress { height: 6px; margin-top: 10px; background: #d6e6ee; border-radius: 99px; overflow: hidden; }
+.ht-progress[hidden] { display: none; }
+.ht-progress-bar { display: block; height: 100%; width: 0; background: var(--grad-brand); border-radius: inherit; transition: width .2s linear; }
+@media (prefers-reduced-motion: reduce) { .ht-progress-bar { transition: none !important; } }
+
+.ht-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: #e7f4f8;
+  border: 1px solid #c5e3f0;
+  border-radius: 12px;
+}
+.ht-banner[hidden], .ht-limit[hidden], .ht-empty[hidden] { display: none !important; }
+.ht-banner-title { margin: 0 0 4px; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.ht-banner p { margin: 0; font-size: .92rem; line-height: 1.45; color: var(--ink); }
+.ht-banner p a { color: var(--blue-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.ht-talk {
+  flex: 0 0 auto;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--grad-brand);
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(26,118,167,.24);
+}
+.ht-talk:hover { filter: brightness(1.06); color: #fff; }
+.ht-limit { margin: 8px 0 0; font-size: .84rem; color: var(--blue-dark); }
+.ht-empty { margin-top: 16px; color: var(--text); }
+
+.ht-card { display: flex; flex-direction: column; min-width: 0; }
+.ht-card.is-selected { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), var(--shadow-sm); }
+.ht-grade { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
+.ht-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid #b7d4d8;
+  background: #fff;
+  color: var(--blue-deep);
+  font: 800 .8rem/1 var(--font-body);
+}
+.ht-stars { color: var(--blue); letter-spacing: .08em; font-size: .95rem; line-height: 1; }
+.ht-stars .is-empty { color: #d5dbe3; }
+.ht-years { margin: 0 0 4px; font-size: .88rem; color: var(--text); }
+.ht-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ht-chip { padding: 3px 9px; border: 1px solid #d5e6f0; border-radius: 999px; background: #f4fafc; color: var(--blue-dark); font: 600 .75rem var(--font-body); }
+.ht-resume { display: inline-block; margin-top: auto; padding-top: 14px; color: var(--blue-dark); font-size: .88rem; font-weight: 700; }
+.ht-resume:hover { text-decoration: underline; }
+
+.ht-ask { padding-top: 8px; scroll-margin-top: 96px; }
+.ht-ask .form-sub a { color: var(--blue-dark); font-weight: 600; }
+
+@media (max-width: 800px) {
+  .ht-banner { flex-direction: column; align-items: stretch; }
+  .ht-talk { width: 100%; }
+}

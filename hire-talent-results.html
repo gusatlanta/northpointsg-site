@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Your Next Hire | NorthPoint Search Group</title>
+  <meta name="description" content="Preview sales, marketing and HR talent in the NorthPoint network. Filter by location, skills, education and years of experience, then talk with a recruiter.">
+  <link rel="canonical" href="https://www.northpointsearchgroup.com/hire-talent/results">
+  <!-- HIRE_TALENT_RESULTS_v1: search results change with every title, so the start page
+       (/hire-talent) is the one in search engines and the sitemap. -->
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NorthPoint Search Group">
+  <meta property="og:title" content="Discover Your Next Hire | NorthPoint Search Group">
+  <meta property="og:description" content="Preview sales, marketing and HR talent in the NorthPoint network.">
+  <meta property="og:url" content="https://www.northpointsearchgroup.com/hire-talent/results">
+  <meta property="og:image" content="https://www.northpointsearchgroup.com/img/favicon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/np.css">
+  <link rel="stylesheet" href="/css/np-pages.css">
+  <link rel="stylesheet" href="/css/hire-talent.css?v=2">
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="logo brand" aria-label="NorthPoint Search Group home">
+      <img src="/img/np-mark.png" alt="" class="brand-mark" width="38" height="45">
+      <span class="brand-text">
+        <span class="brand-name">NorthPoint</span>
+        <span class="brand-group">Search Group</span>
+        <span class="brand-tag">Recruiting Services</span>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/hire-talent">Hire Talent</a></li>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/executive-search/">Executive Search</a></li>
+      <li><a href="/#brands">Our Brands</a></li>
+      <li><a href="/#divisions">Specialties</a></li>
+      <li><a href="/#process">How We Work</a></li>
+      <li><a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Find a Job</a></li>
+    </ul>
+    <div class="nav-ctas">
+      <a href="tel:6787775627" class="btn btn-outline">678.777.5627</a>
+      <a href="#get-started" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="/hire-talent">Hire Talent</a>
+  <a href="/#services">Services</a>
+  <a href="/executive-search/">Executive Search</a>
+  <a href="/#brands">Our Brands</a>
+  <a href="/#divisions">Specialties</a>
+  <a href="/#process">How We Work</a>
+  <a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Find a Job</a>
+  <a href="tel:6787775627">678.777.5627</a>
+  <a href="#get-started" class="mob-cta">Get Started →</a>
+</div>
+
+<main class="ht ht--results">
+  <div class="ht-wrap">
+    <h1 id="rsTitle">Discover Your Next Hire</h1>
+    <form class="ht-search" id="hireForm" action="/hire-talent/results" method="get" role="search">
+      <div class="ht-combo">
+        <div class="ht-field" id="htField">
+          <svg class="ht-mag" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="ht-float">Job Title</span>
+          <input type="text" id="jobTitle" name="title" aria-label="Job Title" aria-autocomplete="list" aria-controls="htSuggest" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="button" class="ht-clear" id="htClear" hidden aria-label="Clear job title">&times;</button>
+        </div>
+        <div class="ht-suggest" id="htSuggest" role="listbox" aria-label="Job title suggestions" hidden></div>
+      </div>
+      <button type="submit" class="ht-go">Search</button>
+    </form>
+  </div>
+</main>
+
+<section class="ht-results" id="htResults">
+  <div class="ht-wrap">
+    <div class="ht-filters" id="htFilters">
+      <div class="ht-pill" data-name="loc">
+        <button type="button" class="ht-pill-btn" aria-expanded="false"><span class="ht-pill-label">Location</span> <span class="ht-caret" aria-hidden="true"></span></button>
+        <div class="ht-panel">
+          <button type="button" class="ht-x" aria-label="Close">×</button>
+          <span class="ht-kicker">Location</span>
+          <label class="ht-locbox">
+            <input type="text" id="htLoc" maxlength="80" autocomplete="off" aria-label="City, State, or Zip Code" placeholder="City, State, or Zip Code">
+          </label>
+          <div id="htLocSuggest" class="ht-loc-suggest"></div>
+          <div class="ht-foot">
+            <button type="button" class="ht-mini" data-clear="loc">Clear</button>
+            <button type="button" class="ht-apply" data-apply="loc" disabled>Search this location</button>
+          </div>
+        </div>
+      </div>
+      <div class="ht-pill" data-name="skills">
+        <button type="button" class="ht-pill-btn" aria-expanded="false">Skills <span class="ht-caret" aria-hidden="true"></span></button>
+        <div class="ht-panel">
+          <button type="button" class="ht-x" aria-label="Close">×</button>
+          <span class="ht-kicker">Skills</span>
+          <div class="ht-body">
+            <div id="htSkillOpts"></div>
+            <p id="htSkillMsg" class="ht-note">Search to see skills.</p>
+          </div>
+          <div class="ht-foot">
+            <button type="button" class="ht-mini" data-clear="skills">Clear</button>
+            <button type="button" class="ht-apply" data-apply="skills" disabled>Apply Filter</button>
+          </div>
+        </div>
+      </div>
+      <div class="ht-pill" data-name="edu" id="htEduPill" hidden>
+        <button type="button" class="ht-pill-btn" aria-expanded="false">Education <span class="ht-caret" aria-hidden="true"></span></button>
+        <div class="ht-panel">
+          <button type="button" class="ht-x" aria-label="Close">×</button>
+          <span class="ht-kicker">Education</span>
+          <div class="ht-body">
+            <label><input type="checkbox" name="edu" value="certification"> Certification</label>
+            <label><input type="checkbox" name="edu" value="associates"> Associates</label>
+            <label><input type="checkbox" name="edu" value="bachelors"> Bachelors</label>
+            <label><input type="checkbox" name="edu" value="masters"> Masters</label>
+            <label><input type="checkbox" name="edu" value="doctorate"> Doctorate</label>
+          </div>
+          <div class="ht-foot">
+            <button type="button" class="ht-mini" data-clear="edu">Clear</button>
+            <button type="button" class="ht-apply" data-apply="edu" disabled>Apply Filter</button>
+          </div>
+        </div>
+      </div>
+      <div class="ht-pill" data-name="years">
+        <button type="button" class="ht-pill-btn" aria-expanded="false">Years of Experience <span class="ht-caret" aria-hidden="true"></span></button>
+        <div class="ht-panel">
+          <button type="button" class="ht-x" aria-label="Close">×</button>
+          <span class="ht-kicker">Years of Experience</span>
+          <div class="ht-body">
+            <label><input type="checkbox" name="years" value="0-2"> Less than 3 years</label>
+            <label><input type="checkbox" name="years" value="3-5"> 3-5 years</label>
+            <label><input type="checkbox" name="years" value="6-10"> 6-10 years</label>
+            <label><input type="checkbox" name="years" value="11-15"> 11-15 years</label>
+            <label><input type="checkbox" name="years" value="16+"> 16+ years</label>
+          </div>
+          <div class="ht-foot">
+            <button type="button" class="ht-mini" data-clear="years">Clear</button>
+            <button type="button" class="ht-apply" data-apply="years" disabled>Apply Filter</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="ht-clearall" id="htClearFilters">Clear Filters</button>
+    </div>
+  </div>
+  <div class="ht-countband">
+    <div class="ht-wrap">
+      <p id="htCount" aria-live="polite"></p>
+      <div class="ht-progress" id="htProgress" role="progressbar" aria-label="Searching candidates" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span class="ht-progress-bar"></span></div>
+    </div>
+  </div>
+  <div class="ht-wrap">
+    <div class="ht-banner" id="htBanner" hidden>
+      <div>
+        <h2 class="ht-banner-title">Let’s talk about your shortlist</h2>
+        <p>Choose up to five profiles and tell us what you’re looking for. Prefer to talk now? Call <a href="tel:+16787775627">678-777-5627</a>.</p>
+      </div>
+      <a id="htConnect" class="ht-talk" href="#get-started">Talk with a recruiter</a>
+    </div>
+    <p id="htLimit" class="ht-limit" hidden>You can pick up to 5 people.</p>
+    <div class="ht-grid" id="htGrid"></div>
+    <p class="ht-empty" id="htEmpty" hidden></p>
+  </div>
+</section>
+
+<section class="cta-wrap ht-ask" id="get-started">
+  <div class="contact-form">
+    <h3>Talk with a recruiter</h3>
+    <p class="form-sub">Tell us about the role and the people you picked. We respond within one business day. Need help now? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
+    <form id="getStartedForm" data-inquiry="candidate_inquiry" novalidate>
+      <div class="form-row">
+        <div class="form-group"><label for="firstName">First Name *</label><input type="text" id="firstName" name="firstName" required></div>
+        <div class="form-group"><label for="lastName">Last Name *</label><input type="text" id="lastName" name="lastName" required></div>
+      </div>
+      <div class="form-group"><label for="company">Company *</label><input type="text" id="company" name="company" required></div>
+      <div class="form-group"><label for="email">Work Email *</label><input type="email" id="email" name="email" required></div>
+      <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone"></div>
+      <div class="form-group"><label for="role">Role to fill</label><input type="text" id="role" name="role"></div>
+      <div class="form-group"><label for="message">Anything else?</label><textarea id="message" name="message"></textarea></div>
+      <button type="submit" class="form-submit" id="submitBtn">Get Started</button>
+      <div id="form-msg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand brand--light">
+          <img src="/img/np-mark.png" alt="" class="brand-mark" width="38" height="45">
+          <span class="brand-text"><span class="brand-name">NorthPoint</span><span class="brand-group">Search Group</span><span class="brand-tag">Recruiting Services</span></span>
+        </div>
+        <p>Executive search and recruiting for sales, marketing, HR and leadership roles across metro Atlanta and nationwide. Building teams that last since 2005.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Recruiting</h4>
+        <ul>
+          <li><a href="/hire-talent">Hire Talent</a></li>
+          <li><a href="/executive-search/">Executive Search</a></li>
+          <li><a href="/marketing-recruiters.html">Marketing Recruiters</a></li>
+          <li><a href="/sales-recruiters.html">Sales Recruiters</a></li>
+          <li><a href="/hr-recruiters.html">HR &amp; Recruiting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Brands</h4>
+        <ul>
+          <li><a href="https://www.stafffinancial.com/">Staff Financial Group: Accounting &amp; Finance</a></li>
+          <li><a href="https://www.lawstaffgroup.net/">LawStaff Group: Legal</a></li>
+          <li><a href="https://www.medpointpartners.com/">MedPoint Partners: Healthcare</a></li>
+          <li><a href="https://www.iepstaff.com/">IEP Staff: K-12 School Therapy</a></li>
+          <li>NorthPoint VAs: Virtual Assistants</li>
+          <li><a href="https://www.hiremilitarytalent.com/">Hire Military Talent: Veterans</a></li>
+          <li><a href="https://100xrecruiting.com/">100X Recruiting</a></li>
+          <li><a href="https://100xjobs.com/">100X Jobs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/#about">About Us</a></li>
+          <li><a href="/#process">How We Work</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="tel:6787775627">678.777.5627</a></li>
+          <li><a href="tel:4042500790">404.250.0790</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NorthPoint Search Group. All rights reserved.</p>
+      <div class="footer-socials"><a href="https://www.linkedin.com/company/northpointsearchgroup/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">in</a></div>
+    </div>
+  </div>
+</footer>
+<script src="/js/human-check.js"></script>
+<script src="/js/np-pages.js?v=2"></script>
+<script src="/js/hire-talent.js?v=2"></script>
+</body>
+</html>

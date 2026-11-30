@@ -19,17 +19,19 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.className = 'err'; msg.textContent = 'Please enter a valid email address.'; return; }
     if (window.HumanCheck && HumanCheck.blocked(form)) { msg.className = ''; msg.textContent = ''; return; }
     btn.disabled = true; btn.textContent = 'Sending…'; msg.className = ''; msg.textContent = '';
-    var notes = [v('role') && ('Role: ' + v('role')), 'Location: ' + form.getAttribute('data-location'), v('message')].filter(Boolean).join('\n');
+    var place = form.getAttribute('data-location');   // the hire-talent results page sets it only when a location is picked
+    var notes = [v('role') && ('Role: ' + v('role')), place && ('Location: ' + place), v('message')].filter(Boolean).join('\n');
     var body = { name: first + ' ' + last, employer_name: first + ' ' + last, company: co, employer_company: co,
       email: em, employer_email: em, phone: v('phone'), inquiry_type: v('division') || form.getAttribute('data-inquiry') || 'general',
       notes: notes, message: notes, source: 'northpointsearchgroup.com' + window.location.pathname,
+      candidate_id: form.getAttribute('data-cand') || '',   // HIRE_TALENT_RESULTS_v1: one picked candidate, like the home form's BENCH_CARD_ASK_v1
       cf_turnstile_response: window.HumanCheck ? HumanCheck.token(form) : '',
       hp_website: (form.querySelector('input[name="hp_website"]') || {}).value || '' };
     try {
       var res = await fetch('https://100xrecruiting.com/api/public/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       var data = {}; try { data = await res.json(); } catch (_) {}
       if (window.HumanCheck && HumanCheck.refused(form, data)) return;   // the button comes back in finally
-      if (res.ok && data.ok) { msg.className = 'ok'; msg.textContent = 'Request sent. We will be in touch within one business day.'; form.reset(); }
+      if (res.ok && data.ok) { msg.className = 'ok'; msg.textContent = 'Request sent. We will be in touch within one business day.'; form.reset(); form.removeAttribute('data-cand'); }
       else { msg.className = 'err'; msg.textContent = 'Something went wrong. Please call us at 678.777.5627.'; }
     } catch (err) { msg.className = 'err'; msg.textContent = 'Network error. Please call us at 678.777.5627.'; }
     finally { btn.disabled = false; btn.textContent = 'Get Started'; }
