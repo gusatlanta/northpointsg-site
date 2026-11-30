@@ -35,6 +35,14 @@ JOB_BOARD = "https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Finan
 # The order categories appear in on the home page, footer and llms.txt.
 CAT_ORDER = ["hr", "finance", "admin", "ops", "sales", "marketing", "mfg", "legal"]
 
+# CITY_PAGES_v1: a few city pages linked from every role page (the hub lists all 43).
+CITY_LINKS = " · ".join(
+    f'<a href="/recruiters/{slug}.html">{name}</a>' for slug, name in (
+        ("downtown-atlanta-ga", "Downtown Atlanta"), ("buckhead-ga", "Buckhead"), ("alpharetta-ga", "Alpharetta"),
+        ("marietta-ga", "Marietta"), ("norcross-ga", "Norcross"), ("lawrenceville-ga", "Lawrenceville"),
+        ("mcdonough-ga", "McDonough"), ("gainesville-ga", "Gainesville"), ("remote", "Remote"),
+    )) + ' · <a href="/recruiters/">All locations</a>'
+
 EXEC_LINKS = [
     ("alpharetta-ga", "Alpharetta, GA"), ("buckhead-ga", "Buckhead, Atlanta"),
     ("midtown-ga", "Midtown, Atlanta"), ("sandy-springs-ga", "Sandy Springs, GA"),
@@ -121,6 +129,7 @@ def footer_positions_col(indent: str = "      ") -> str:
         href = f"/{c['file']}" if c["file"] else role_url("paralegal")
         items.append(f'{indent}    <li><a href="{href}">{esc(c["long"])}</a></li>')
     items.append(f'{indent}    <li><a href="/executive-search/">Executive Search</a></li>')
+    items.append(f'{indent}    <li><a href="/recruiters/">Recruiters by City</a></li>')   # CITY_PAGES_v1
     return (f'<div class="footer-col">\n{indent}  <h4>Positions We Place</h4>\n{indent}  <ul>\n'
             + "\n".join(items) + f"\n{indent}  </ul>\n{indent}</div>")
 
@@ -355,6 +364,7 @@ def build_role(r: dict) -> str:
     <p>{r['terms']}</p>
     <h2>Where We Recruit {esc(r['plural'])}</h2>
     <p>{cat['where']}</p>
+    <p class="city-links">Recruiters by city: {CITY_LINKS}</p>
     <h2>Preview {esc(r['title'])} Candidates</h2>
     <p>See {esc(r['title'])} profiles in the NorthPoint network and narrow them by location, skills and years of experience. Profiles stay confidential. Tell us who you want to meet and we set up the conversation. <a href="{see}">See {esc(r['title'])} candidates</a>.</p>
     <h2>Other Positions We Place</h2>

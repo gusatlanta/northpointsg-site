@@ -276,6 +276,13 @@
     .pos-family a { color: var(--blue-dark); }
     @media (max-width: 900px) { .pos-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .pos-grid { grid-template-columns: 1fr; gap: 28px; } }
+    /* CITY_PAGES_v1: Recruiters by City chips under the positions grid */
+    .city-band { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--border); }
+    .city-band h3 { font-family: var(--font-head); font-size: 1.3rem; font-weight: 500; color: var(--ink); margin-bottom: 14px; }
+    .city-band p { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--text-muted); margin: 0 0 8px; }
+    .city-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 22px; }
+    .city-chips a { display: inline-block; padding: 6px 12px; border: 1px solid var(--border-st); border-radius: 999px; background: #fff; font-size: .84rem; color: var(--text); text-decoration: none; transition: border-color .2s, color .2s; }
+    .city-chips a:hover { border-color: var(--blue); color: var(--blue); }
     .land-roles { margin: -10px 0 26px; max-width: 470px; font-size: .95rem; line-height: 1.55; color: rgba(255,255,255,.78); }
     .land-roles a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .div-card ul li::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); margin-right: 10px; vertical-align: middle; }
@@ -1076,6 +1083,61 @@
       </div>
       <!-- POSITIONS:END -->
     <p class="pos-family">Also in the NorthPoint family: CFO, tax, audit and healthcare finance searches run through <a href="https://www.stafffinancial.com/">Staff Financial Group</a>, attorney searches through <a href="https://www.lawstaffgroup.net/">LawStaff Group</a>, and clinical healthcare roles through <a href="https://www.medpointpartners.com/">MedPoint Partners</a>.</p>
+    <!-- CITIES:START (scripts/build_city_pages.py writes this block) -->
+    <div class="city-band">
+      <h3>Recruiters by City</h3>
+      <p>Metro Atlanta</p>
+      <ul class="city-chips">
+        <li><a href="/recruiters/downtown-atlanta-ga.html">Downtown Atlanta, GA</a></li>
+        <li><a href="/recruiters/midtown-ga.html">Midtown, Atlanta</a></li>
+        <li><a href="/recruiters/buckhead-ga.html">Buckhead, Atlanta</a></li>
+        <li><a href="/recruiters/sandy-springs-ga.html">Sandy Springs, GA</a></li>
+        <li><a href="/recruiters/dunwoody-ga.html">Dunwoody, GA</a></li>
+        <li><a href="/recruiters/cumberland-ga.html">Cumberland, GA</a></li>
+        <li><a href="/recruiters/alpharetta-ga.html">Alpharetta, GA</a></li>
+        <li><a href="/recruiters/johns-creek-ga.html">Johns Creek, GA</a></li>
+        <li><a href="/recruiters/roswell-ga.html">Roswell, GA</a></li>
+        <li><a href="/recruiters/norcross-ga.html">Norcross, GA</a></li>
+        <li><a href="/recruiters/duluth-ga.html">Duluth, GA</a></li>
+        <li><a href="/recruiters/suwanee-ga.html">Suwanee, GA</a></li>
+        <li><a href="/recruiters/lawrenceville-ga.html">Lawrenceville, GA</a></li>
+        <li><a href="/recruiters/cumming-ga.html">Cumming, GA</a></li>
+        <li><a href="/recruiters/marietta-ga.html">Marietta, GA</a></li>
+        <li><a href="/recruiters/kennesaw-ga.html">Kennesaw, GA</a></li>
+        <li><a href="/recruiters/smyrna-ga.html">Smyrna, GA</a></li>
+        <li><a href="/recruiters/woodstock-ga.html">Woodstock, GA</a></li>
+        <li><a href="/recruiters/decatur-ga.html">Decatur, GA</a></li>
+        <li><a href="/recruiters/tucker-ga.html">Tucker, GA</a></li>
+        <li><a href="/recruiters/chamblee-ga.html">Chamblee, GA</a></li>
+        <li><a href="/recruiters/college-park-ga.html">College Park, GA</a></li>
+        <li><a href="/recruiters/peachtree-city-ga.html">Peachtree City, GA</a></li>
+        <li><a href="/recruiters/mcdonough-ga.html">McDonough, GA</a></li>
+        <li><a href="/recruiters/douglasville-ga.html">Douglasville, GA</a></li>
+        <li><a href="/recruiters/gainesville-ga.html">Gainesville, GA</a></li>
+        <li><a href="/recruiters/athens-ga.html">Athens, GA</a></li>
+      </ul>
+      <p>U.S. metros and remote</p>
+      <ul class="city-chips">
+        <li><a href="/recruiters/new-york-ny.html">New York, NY</a></li>
+        <li><a href="/recruiters/los-angeles-ca.html">Los Angeles, CA</a></li>
+        <li><a href="/recruiters/chicago-il.html">Chicago, IL</a></li>
+        <li><a href="/recruiters/dallas-tx.html">Dallas, TX</a></li>
+        <li><a href="/recruiters/houston-tx.html">Houston, TX</a></li>
+        <li><a href="/recruiters/austin-tx.html">Austin, TX</a></li>
+        <li><a href="/recruiters/phoenix-az.html">Phoenix, AZ</a></li>
+        <li><a href="/recruiters/nashville-tn.html">Nashville, TN</a></li>
+        <li><a href="/recruiters/charlotte-nc.html">Charlotte, NC</a></li>
+        <li><a href="/recruiters/denver-co.html">Denver, CO</a></li>
+        <li><a href="/recruiters/seattle-wa.html">Seattle, WA</a></li>
+        <li><a href="/recruiters/san-francisco-ca.html">San Francisco, CA</a></li>
+        <li><a href="/recruiters/washington-dc.html">Washington, DC</a></li>
+        <li><a href="/recruiters/boston-ma.html">Boston, MA</a></li>
+        <li><a href="/recruiters/miami-fl.html">Miami, FL</a></li>
+        <li><a href="/recruiters/remote.html">Remote (U.S.)</a></li>
+        <li><a href="/recruiters/">All locations</a></li>
+      </ul>
+    </div>
+    <!-- CITIES:END -->
   </div>
 </section>
 
@@ -1321,6 +1383,7 @@
         <h4>Recruiting</h4>
         <ul>
           <li><a href="/executive-search/">Executive Search by City</a></li>
+          <li><a href="/recruiters/">Recruiters by City</a></li>
           <li><a href="/controller-recruiters.html">Controller Recruiters</a></li>
           <li><a href="/hr-director-recruiters.html">HR Director Recruiters</a></li>
           <li><a href="/director-of-operations-recruiters.html">Operations Director Recruiters</a></li>

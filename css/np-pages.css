@@ -29,5 +29,11 @@
 .role-cards a:hover { border-color: var(--blue); box-shadow: var(--shadow-sm); }
 .role-cards strong { color: var(--ink); font-family: var(--font-head); font-size: 1.02rem; }
 .role-cards span { color: var(--text-muted); font-size: .88rem; line-height: 1.5; }
+/* CITY_PAGES_v1: positions grid on city pages, city links on role pages. */
+.city-pos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px 28px; margin: 14px 0 26px; }
+.city-pos h3 { font-family: var(--font-head); font-size: 1rem; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.city-pos h3 a { color: var(--ink); text-decoration: none; }
+.city-pos p { margin: 0; font-size: .9rem; line-height: 1.6; }
+.city-links { font-size: .92rem; }
 .cta-wrap { padding: 0 24px 80px; }
 .cta-wrap .contact-form { max-width: 720px; margin: 0 auto; }
