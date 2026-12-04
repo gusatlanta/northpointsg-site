@@ -1,0 +1,96 @@
+"""HIRING_CLUB_CHECK_v1: the Hiring Club pricing page and 3-minute hiring check at /hiring-club."""
+
+import os
+import re
+import unittest
+
+import app as site
+
+_PAGES_WITH_CLUB_LINK = ('index.html', 'hire-talent.html', 'hire-talent-results.html', 'hiring-club.html')
+
+
+def _read(rel):
+    with open(os.path.join(site.BASE, rel), encoding='utf-8') as f:
+        return f.read()
+
+
+class HiringClubPageTest(unittest.TestCase):
+    def setUp(self):
+        self.client = site.app.test_client()
+
+    def _get(self, path):
+        response = self.client.get(path)
+        self.addCleanup(response.close)
+        return response
+
+    def test_clean_url_serves_the_page(self):
+        response = self._get('/hiring-club')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, 'text/html')
+        html = response.get_data(as_text=True)
+        self.assertIn('<link rel="canonical" href="https://www.northpointsearchgroup.com/hiring-club">', html)
+        self.assertIn('/css/hiring-club.css', html)
+        self.assertIn('/js/human-check.js', html)
+        self.assertIn('/js/hiring-club.js', html)
+        self.assertIn('id="chkForm"', html)
+
+    def test_aliases_redirect_to_the_clean_url(self):
+        for path in ('/hiring-club.html?utm_source=x', '/hiring-club/?utm_source=x'):
+            response = self._get(path)
+            self.assertEqual(response.status_code, 301, path)
+            self.assertTrue(response.headers['Location'].endswith('/hiring-club?utm_source=x'), response.headers['Location'])
+
+    def test_sitemap_lists_the_clean_url_only(self):
+        xml = self._get('/sitemap.xml').get_data(as_text=True)
+        self.assertIn('/hiring-club</loc>', xml)
+        self.assertNotIn('hiring-club.html', xml)
+
+    def test_published_prices(self):
+        html = _read('hiring-club.html')
+        js = _read('js/hiring-club.js')
+        for text in ('Hiring Club members pay 20% of first-year salary. Everyone else pays 25%.',
+                     '20% placement fee, not 25%', 'Pay rate × 1.5', '60-day replacement guarantee',
+                     '$0</b>conversion fee after 1,000 hours', 'regularly $399.99',
+                     'Or become a member for $49.99 a month'):
+            self.assertIn(text, html)
+        self.assertIn('const DUES = 249.99, MEM = 0.20, STD = 0.25, MULT = 1.5', js)
+
+    def test_club_copy_rules(self):
+        # club-copy-models-cnbc: the price goes in the button, never "Ask to join"; the founding fine print.
+        html = _read('hiring-club.html')
+        js = _read('js/hiring-club.js')
+        for text in (html, js):
+            self.assertIn('Join for $249.99', text)
+            self.assertNotIn('ask to join', text.lower())
+            self.assertIn('No card today: billing starts when a recruiting manager confirms your membership.', text)
+        self.assertIn('https://100xrecruiting.com/hiring-club/join?b=northpoint', html)
+
+    def test_no_outside_names(self):
+        # Gus: make it for NorthPoint Search Group, no mention of the firm or person it was modeled on.
+        for rel in ('hiring-club.html', 'js/hiring-club.js', 'css/hiring-club.css'):
+            text = _read(rel).lower()
+            for word in ('cindi', 'innovative', 'outsourcing', 'calendly', 'lunch', 'mockup'):
+                self.assertNotIn(word, text, f'{word} in {rel}')
+
+    def test_answers_go_to_the_100x_inquiry_endpoint(self):
+        js = _read('js/hiring-club.js')
+        self.assertIn('https://100xrecruiting.com/api/public/inquiry', js)
+        self.assertIn('inquiry_type: "hiring-check"', js)
+        self.assertIn('source: "northpointsearchgroup.com" + location.pathname', js)
+        self.assertIn('cf_turnstile_response', js)
+        self.assertIn('hp_website', js)
+        self.assertIn('HumanCheck.attach(form', js)
+        self.assertIn('HumanCheck.blocked(form)', js)
+        self.assertIn('HumanCheck.refused(form, data)', js)
+        # 100X drops notes with these as spam, so the summary we build must never add them.
+        self.assertNotRegex(js, r'>>>|<<<|graph\.org')
+
+    def test_site_links_open_the_page(self):
+        for rel in _PAGES_WITH_CLUB_LINK:
+            html = _read(rel)
+            self.assertEqual(len(re.findall(r'href="/hiring-club">Hiring Club</a>', html)), 3, rel)
+            self.assertNotIn('join?b=northpoint">Hiring Club</a>', html, rel)
+
+
+if __name__ == '__main__':
+    unittest.main()

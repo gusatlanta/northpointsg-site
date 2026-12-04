@@ -140,6 +140,9 @@ def sitemap():
             # HIRE_TALENT_PAGE_v1: the file is hire-talent.html; the public URL is /hire-talent.
             if rel == 'hire-talent.html':
                 loc = 'hire-talent'
+            # HIRING_CLUB_CHECK_v1: the file is hiring-club.html; the public URL is /hiring-club.
+            elif rel == 'hiring-club.html':
+                loc = 'hiring-club'
             else:
                 loc = rel[:-len('index.html')] if name == 'index.html' else rel
             urls.append((f"{_site_url()}/{loc}", lastmod(full), 'monthly', '0.8'))
@@ -307,6 +310,19 @@ def hire_talent():
 @app.route('/hire-talent.html')
 def hire_talent_alias():
     return _redirect_keeping_query('/hire-talent')
+
+
+# HIRING_CLUB_CHECK_v1 (Gus 12-03): Hiring Club pricing (members 20%, everyone else 25%) with a salary
+# slider and the 3-minute hiring check. The check's answers go to 100X's /api/public/inquiry.
+@app.route('/hiring-club')
+def hiring_club():
+    return _serve_text('hiring-club.html', 'text/html')
+
+
+@app.route('/hiring-club/')
+@app.route('/hiring-club.html')
+def hiring_club_alias():
+    return _redirect_keeping_query('/hiring-club')
 
 
 # HIRE_TALENT_RESULTS_v1: the results page, same as Staff Financial's
