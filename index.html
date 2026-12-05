@@ -500,6 +500,8 @@
       .hero::after { width: 300px; height: 360px; right: -90px; }
     }
   </style>
+  <!-- HOME_FEE_SLIDER_v1: the Hiring Club salary slider, shared with /hiring-club -->
+  <link rel="stylesheet" href="/css/hiring-club.css?v=2">
   <meta property="og:site_name" content="NorthPoint Search Group">
   <meta property="og:image" content="https://www.northpointsearchgroup.com/img/favicon-512.png">
   <meta name="twitter:card" content="summary">
@@ -771,6 +773,66 @@
       <span class="trust-item">Distribution</span>
     </div>
   </div>
+</div>
+
+<!-- HIRING CLUB PRICING: the salary slider (HOME_FEE_SLIDER_v1). Same element ids as /hiring-club, run by js/hiring-club.js. -->
+<div class="hc hc-home">
+  <section class="hc-hero wrap" id="pricing" aria-labelledby="pricingH">
+    <div>
+      <div class="section-tag">Hiring Club Pricing</div>
+      <h2 class="hc-h" id="pricingH">Slide to the salary.<br>See what the hire costs.</h2>
+      <p class="lead">Our placement fees are published, not quoted on a call. Hiring Club members pay 20% of first-year salary. Everyone else pays 25%. Drag to your number and see the difference.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-navy" href="/hiring-club#check" data-carry>Take the 3-minute hiring check <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="/hiring-club">See all three ways to hire <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="calc card">
+      <div class="calc-top">
+        <output class="big" id="salOut" for="sal">$70,000</output>
+        <label class="calc-label" for="sal">First-year salary.<br>Drag to your number.</label>
+      </div>
+      <input type="range" id="sal" min="30000" max="200000" step="1000" value="70000">
+      <div class="ends" aria-hidden="true"><span>$30,000</span><span>$200,000</span></div>
+
+      <div class="bars">
+        <p class="bars-h">Placement fee, one time</p>
+        <div class="bar-row mem">
+          <div class="bar-head"><span class="bl"><b>Hiring Club member</b><span>20% of salary</span></span><span class="bv" id="feeMem">$14,000</span></div>
+          <div class="track"><i id="barMem"></i></div>
+        </div>
+        <div class="bar-row std">
+          <div class="bar-head"><span class="bl"><b>Everyone else</b><span>25% of salary</span></span><span class="bv" id="feeStd">$17,500</span></div>
+          <div class="track"><i id="barStd"></i></div>
+        </div>
+        <div class="axis" aria-hidden="true"><span style="left:0">$0</span><span style="left:20%">$10k</span><span style="left:40%">$20k</span><span style="left:60%">$30k</span><span style="left:80%">$40k</span><span style="left:100%">$50k</span></div>
+      </div>
+
+      <div class="hires">
+        <span class="hires-l" id="hiresLbl">Hires this year</span>
+        <div class="chips" id="calcHires" role="group" aria-labelledby="hiresLbl">
+          <button type="button" class="chip" data-h="1" aria-pressed="true">1</button>
+          <button type="button" class="chip" data-h="2" aria-pressed="false">2</button>
+          <button type="button" class="chip" data-h="3" aria-pressed="false">3</button>
+          <button type="button" class="chip" data-h="4" aria-pressed="false">4</button>
+          <button type="button" class="chip" data-h="5" aria-pressed="false">5+</button>
+        </div>
+      </div>
+
+      <hr>
+      <div aria-live="polite">
+        <h3 class="answer" id="answer">On a $70,000 hire, members save $3,500.</h3>
+        <p class="answer-sub" id="answerSub">The Hiring Club costs $249.99 a year. One hire covers it 14 times over.</p>
+      </div>
+      <p class="temp-line" id="tempLine">Need someone sooner? A temp paid $33.65 an hour bills at <b>$50.48 an hour</b> on the member temp rate.</p>
+      <p class="exec-line" id="execLine" hidden>Hiring a leader? NorthPoint also runs executive searches. <a href="/executive-search/">See executive search →</a></p>
+      <div class="calc-ctas">
+        <a class="btn btn-teal" href="https://100xrecruiting.com/hiring-club/join?b=northpoint">Join for $249.99 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/hiring-club#check" data-carry>Get my hiring check <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- SERVICES -->
@@ -1434,6 +1496,7 @@
 </footer>
 
 <script src="/js/human-check.js"></script>
+<script src="/js/hiring-club.js?v=2"></script>
 <script>
   /* Mobile menu */
   const hamburger = document.getElementById('hamburger');
