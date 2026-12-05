@@ -198,7 +198,7 @@
   function summary() {
     const s = Math.round(parseSal($("#fSal").value)), n = +(state.hires || 1), rec = recommend(), pay = s / HOURS;
     const lines = [
-      "Hiring check on the NorthPoint Hiring Club page",
+      "Hiring check from the Hiring Club page on NorthPointSearchGroup.com",
       "Contact: " + [val("fName"), val("fRole")].filter(Boolean).join(", "),
       val("fPhone") && "Phone: " + val("fPhone"),
       "Role: " + val("fTitle"),
