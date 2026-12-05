@@ -72,6 +72,13 @@ class HiringClubPageTest(unittest.TestCase):
             for word in ('cindi', 'innovative', 'outsourcing', 'calendly', 'lunch', 'mockup'):
                 self.assertNotIn(word, text, f'{word} in {rel}')
 
+    def test_one_club_name(self):
+        # CLUB_ONE_NAME (Gus 12-03: "ITS THE 100X HIRING CLUB"): every brand door is the 100X Hiring Club.
+        # NorthPoint keeps its own pricing, but the club is never "the NorthPoint (Search Group) Hiring Club".
+        for rel in ('hiring-club.html', 'index.html', 'js/hiring-club.js'):
+            self.assertNotRegex(_read(rel), r'(?i)northpoint(\s+search\s+group)?\s+hiring\s+club', rel)
+        self.assertIn('<h3>Join the 100X Hiring Club for $249.99.</h3>', _read('hiring-club.html'))
+
     def test_answers_go_to_the_100x_inquiry_endpoint(self):
         js = _read('js/hiring-club.js')
         self.assertIn('https://100xrecruiting.com/api/public/inquiry', js)
@@ -94,7 +101,7 @@ class HiringClubPageTest(unittest.TestCase):
             self.assertEqual(html.count(f'id="{el}"'), 1, el)
         self.assertIn('Hiring Club members pay 20% of first-year salary. Everyone else pays 25%.', html)
         self.assertIn('/css/hiring-club.css?v=2', html)
-        self.assertIn('/js/hiring-club.js?v=2', html)
+        self.assertIn('/js/hiring-club.js?v=3', html)
         self.assertIn('Join for $249.99', html)
         self.assertIn('https://100xrecruiting.com/hiring-club/join?b=northpoint', html)
         self.assertEqual(html.count('data-carry'), 2)
@@ -115,7 +122,7 @@ class HiringClubPageTest(unittest.TestCase):
         for rel in ('index.html', 'hiring-club.html'):
             html = _read(rel)
             self.assertIn('/css/hiring-club.css?v=2', html, rel)
-            self.assertIn('/js/hiring-club.js?v=2', html, rel)
+            self.assertIn('/js/hiring-club.js?v=3', html, rel)
 
     def test_site_links_open_the_page(self):
         for rel in _PAGES_WITH_CLUB_LINK:
