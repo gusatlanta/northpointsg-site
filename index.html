@@ -513,7 +513,10 @@
       -webkit-mask-image: radial-gradient(ellipse 52% 58% at 50% 46%, rgba(0,0,0,.28) 0%, rgba(0,0,0,.55) 55%, #000 100%);
               mask-image: radial-gradient(ellipse 52% 58% at 50% 46%, rgba(0,0,0,.28) 0%, rgba(0,0,0,.55) 55%, #000 100%);
     }
-    .land .fl {  /* the home page's words are on the left, so the lines fade there */
+    .land .fl {  /* the words sit in the centered 1180px column, so the lines are sized to that column (same mask as Staff Financial, now over the words instead of the empty left gutter) */
+      left: max(0px, calc((100% - 1180px) / 2));
+      width: min(1180px, 100%);
+      right: auto;
       -webkit-mask-image: radial-gradient(ellipse 27% 44% at 21% 48%, rgba(0,0,0,.2) 0%, rgba(0,0,0,.45) 60%, #000 100%);
               mask-image: radial-gradient(ellipse 27% 44% at 21% 48%, rgba(0,0,0,.2) 0%, rgba(0,0,0,.45) 60%, #000 100%);
     }
