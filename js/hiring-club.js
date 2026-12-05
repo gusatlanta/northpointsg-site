@@ -3,7 +3,10 @@
    temp-to-hire conversion fee = the placement fee prorated over the first 1,000 hours, $0 after.
    The answers go to 100X's /api/public/inquiry, the same endpoint as the home page's Get Started form, with
    the "Verify you are human" box (js/human-check.js) on the last step. The results show either way; if the
-   send fails, they say so and give the phone number. */
+   send fails, they say so and give the phone number.
+   HOME_FEE_SLIDER_v1 (Gus 12-04): the home page runs the same slider. It has no hiring check, so only the
+   slider part runs there, and its "hiring check" links carry the salary and hires to /hiring-club as
+   ?sal=&h=, which this page reads into the slider so step 1 starts filled in. */
 (() => {
   "use strict";
   const API = "https://100xrecruiting.com/api/public/inquiry";
@@ -15,7 +18,7 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  if (!$("#sal") || !$("#chkForm")) return;
+  if (!$("#sal")) return;
   const usd = n => "$" + Math.round(n).toLocaleString("en-US");
   const usdc = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -33,6 +36,15 @@
   /* ---------- Landing: salary slider ---------- */
   const sal = $("#sal");
   let calcHires = 1;
+  function setCalcHires(n) {
+    calcHires = n;
+    $$("#calcHires .chip").forEach(x => x.setAttribute("aria-pressed", +x.dataset.h === n ? "true" : "false"));
+  }
+  // Arriving from the home page slider: /hiring-club?sal=85000&h=2#check
+  const params = new URLSearchParams(location.search);
+  const qSal = Math.round(+params.get("sal") / 1000) * 1000, qHires = Math.round(+params.get("h"));
+  if (qSal >= +sal.min && qSal <= +sal.max) sal.value = qSal;
+  if (qHires >= 1 && qHires <= 5) setCalcHires(qHires);
   function paintCalc() {
     const s = +sal.value, min = +sal.min, max = +sal.max;
     sal.style.setProperty("--fill", ((s - min) / (max - min) * 100) + "%");
@@ -52,15 +64,17 @@
     $("#tempLine").innerHTML = `Need someone sooner? A temp paid ${usdc(pay)} an hour bills at <b>${usdc(pay * MULT)} an hour</b> on the member temp rate.`;
     $("#execLine").hidden = s < 150000;
     $("#tempLine").hidden = s >= 150000;
+    $$("a[data-carry]").forEach(a => { a.href = `/hiring-club?sal=${s}&h=${calcHires}#check`; });
   }
   sal.addEventListener("input", paintCalc);
   $$("#calcHires .chip").forEach(b => b.addEventListener("click", () => {
-    $$("#calcHires .chip").forEach(x => x.setAttribute("aria-pressed", "false"));
-    b.setAttribute("aria-pressed", "true");
-    calcHires = +b.dataset.h;
+    setCalcHires(+b.dataset.h);
     paintCalc();
   }));
   paintCalc();
+
+  /* The home page stops here: it has the slider but not the hiring check. */
+  if (!$("#chkForm")) return;
 
   /* ---------- Hiring check ---------- */
   const form = $("#chkForm");

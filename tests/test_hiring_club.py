@@ -85,6 +85,38 @@ class HiringClubPageTest(unittest.TestCase):
         # 100X drops notes with these as spam, so the summary we build must never add them.
         self.assertNotRegex(js, r'>>>|<<<|graph\.org')
 
+    def test_home_page_has_the_salary_slider(self):
+        # HOME_FEE_SLIDER_v1 (Gus 12-04): the same slider on the home page, run by the same script.
+        html = self._get('/').get_data(as_text=True)
+        self.assertIn('id="pricing"', html)
+        self.assertIn('<input type="range" id="sal" min="30000" max="200000" step="1000" value="70000">', html)
+        for el in ('salOut', 'feeMem', 'feeStd', 'barMem', 'barStd', 'calcHires', 'answer', 'answerSub', 'tempLine', 'execLine'):
+            self.assertEqual(html.count(f'id="{el}"'), 1, el)
+        self.assertIn('Hiring Club members pay 20% of first-year salary. Everyone else pays 25%.', html)
+        self.assertIn('/css/hiring-club.css?v=2', html)
+        self.assertIn('/js/hiring-club.js?v=2', html)
+        self.assertIn('Join for $249.99', html)
+        self.assertIn('https://100xrecruiting.com/hiring-club/join?b=northpoint', html)
+        self.assertEqual(html.count('data-carry'), 2)
+        self.assertNotIn('ask to join', html.lower())
+        self.assertNotIn('id="chkForm"', html)
+
+    def test_slider_runs_without_the_hiring_check(self):
+        # The home page has no hiring check, so the script must not stop before the slider is painted,
+        # and it carries the salary and hires to /hiring-club, which reads them back.
+        js = _read('js/hiring-club.js')
+        self.assertIn('if (!$("#sal")) return;', js)
+        self.assertNotIn('if (!$("#sal") || !$("#chkForm")) return;', js)
+        self.assertLess(js.index('paintCalc();\n'), js.index('if (!$("#chkForm")) return;'))
+        self.assertIn('`/hiring-club?sal=${s}&h=${calcHires}#check`', js)
+        self.assertIn('new URLSearchParams(location.search)', js)
+
+    def test_both_pages_load_the_same_versions(self):
+        for rel in ('index.html', 'hiring-club.html'):
+            html = _read(rel)
+            self.assertIn('/css/hiring-club.css?v=2', html, rel)
+            self.assertIn('/js/hiring-club.js?v=2', html, rel)
+
     def test_site_links_open_the_page(self):
         for rel in _PAGES_WITH_CLUB_LINK:
             html = _read(rel)
