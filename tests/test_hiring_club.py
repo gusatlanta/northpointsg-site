@@ -50,17 +50,20 @@ class HiringClubPageTest(unittest.TestCase):
         js = _read('js/hiring-club.js')
         for text in ('Hiring Club members pay 20% of first-year salary. Everyone else pays 25%.',
                      '20% placement fee, not 25%', 'Pay rate × 1.5', '60-day replacement guarantee',
-                     '$0</b>conversion fee after 1,000 hours', 'regularly $399.99',
-                     'Or become a member for $49.99 a month'):
+                     '$0</b>conversion fee after 1,000 hours'):
             self.assertIn(text, html)
-        self.assertIn('const DUES = 249.99, MEM = 0.20, STD = 0.25, MULT = 1.5', js)
+        self.assertNotIn('$399.99', html)
+        self.assertNotIn('$49.99', html)
+        self.assertNotIn('$399.99', js)
+        self.assertNotIn('$49.99', js)
+        self.assertIn('const DUES = 249, MEM = 0.20, STD = 0.25, MULT = 1.5', js)
 
     def test_club_copy_rules(self):
         # club-copy-models-cnbc: the price goes in the button, never "Ask to join"; the founding fine print.
         html = _read('hiring-club.html')
         js = _read('js/hiring-club.js')
         for text in (html, js):
-            self.assertIn('Join for $249.99', text)
+            self.assertIn('Join for $249', text)
             self.assertNotIn('ask to join', text.lower())
             self.assertIn('No card today: billing starts when a recruiting manager confirms your membership.', text)
         self.assertIn('https://100xrecruiting.com/hiring-club/join?b=northpoint', html)
@@ -77,7 +80,7 @@ class HiringClubPageTest(unittest.TestCase):
         # NorthPoint keeps its own pricing, but the club is never "the NorthPoint (Search Group) Hiring Club".
         for rel in ('hiring-club.html', 'index.html', 'js/hiring-club.js'):
             self.assertNotRegex(_read(rel), r'(?i)northpoint(\s+search\s+group)?\s+hiring\s+club', rel)
-        self.assertIn('<h3>Join the 100X Hiring Club for $249.99.</h3>', _read('hiring-club.html'))
+        self.assertIn('<h3>Join the 100X Hiring Club for $249.</h3>', _read('hiring-club.html'))
 
     def test_answers_go_to_the_100x_inquiry_endpoint(self):
         js = _read('js/hiring-club.js')
@@ -101,10 +104,14 @@ class HiringClubPageTest(unittest.TestCase):
             self.assertEqual(html.count(f'id="{el}"'), 1, el)
         self.assertIn('Hiring Club members pay 20% of first-year salary. Everyone else pays 25%.', html)
         self.assertIn('/css/hiring-club.css?v=2', html)
-        self.assertIn('/js/hiring-club.js?v=3', html)
-        self.assertIn('Join for $249.99', html)
+        self.assertIn('/js/hiring-club.js?v=4', html)
+        self.assertIn('Join for $249', html)
+        self.assertIn('The Hiring Club costs $249 a year.', html)
+        self.assertNotIn('Take the 3-minute hiring check', html)
+        self.assertNotIn('See all three ways to hire', html)
+        self.assertNotIn('Get my hiring check', html)
         self.assertIn('https://100xrecruiting.com/hiring-club/join?b=northpoint', html)
-        self.assertEqual(html.count('data-carry'), 2)
+        self.assertEqual(html.count('data-carry'), 0)
         self.assertNotIn('ask to join', html.lower())
         self.assertNotIn('id="chkForm"', html)
 
@@ -122,7 +129,7 @@ class HiringClubPageTest(unittest.TestCase):
         for rel in ('index.html', 'hiring-club.html'):
             html = _read(rel)
             self.assertIn('/css/hiring-club.css?v=2', html, rel)
-            self.assertIn('/js/hiring-club.js?v=3', html, rel)
+            self.assertIn('/js/hiring-club.js?v=4', html, rel)
 
     def test_site_links_open_the_page(self):
         for rel in _PAGES_WITH_CLUB_LINK:
