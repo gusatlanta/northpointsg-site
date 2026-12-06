@@ -1,7 +1,8 @@
 /* HIRING_CLUB_CHECK_v1 (Gus 12-03): the Hiring Club pricing page and 3-minute hiring check at /hiring-club.
    Prices: Hiring Club members 20% of first-year salary, everyone else 25%; member temp rate = pay rate x 1.5;
    temp-to-hire conversion fee = the placement fee prorated over the first 1,000 hours, $0 after; 60-day
-   replacement guarantee; club $249 a year.
+   replacement guarantee. VALUE_STACK (Gus 12-06): the join block is a white value stack
+   totaling $8,387, today's price $249 a year, then $399 after Dec 31, and one green Join the Club button.
    Every rule sits under .hc so the site nav and footer (np.css) keep their own .btn, h1 and .pill styles.
    Class names np.css already uses for something else are renamed here: .hc-hero (np .hero is a dark band)
    and .hc-step (np .step centers its text). */
@@ -109,19 +110,24 @@
 .hc .way .fits b{color:var(--ink)}
 .hc .ways-cta{text-align:center;margin-top:30px}
 
-/* club band */
-.hc .club{background:var(--grad-dark);color:#fff;border-radius:22px;padding:34px 40px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:48px;scroll-margin-top:96px}
-.hc .club .txt{flex:1 1 460px;min-width:0}
-.hc .club h3,.hc .club-box h3{font-family:var(--head);font-weight:600;font-size:1.5rem;line-height:1.22;color:#fff;margin:0 0 8px}
-.hc .deal{color:#d6e2ee;margin:0 0 14px}
-.hc .deal b{color:#fff}
-.hc .hi,.hc .deal b.hi{color:#7fd6e8}
-.hc .perks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.hc .perks li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:.3rem .85rem;font-size:.84rem;color:#e3ecf5}
-.hc .club .cta{display:flex;flex-direction:column;align-items:center;gap:10px;flex:0 0 auto}
-.hc .club .btn{padding:1rem 1.8rem;font-size:1.05rem;font-weight:700;align-self:stretch}
-.hc .alt{color:#c5d3e2;font-size:.88rem}
-.hc .terms{flex:1 1 100%;margin:0;font-size:.78rem;color:#9fb2c6}
+/* VALUE_STACK: white card, brand navy type, one green Join the Club button. */
+.hc .value-stack{background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:32px 36px 28px;margin-top:48px;scroll-margin-top:96px}
+.hc .value-stack h3{font-family:var(--head);font-weight:600;font-size:1.45rem;line-height:1.22;color:var(--navy);margin:0 0 16px}
+.hc .vs-rows{list-style:none;padding:0;margin:0}
+.hc .vs-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:11px 0;border-top:1px solid var(--border);font-size:.95rem;line-height:1.4;color:var(--text)}
+.hc .vs-name{min-width:0}
+.hc .vs-amt{flex:0 0 auto;font-family:var(--head);font-weight:600;font-size:1.05rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.hc .vs-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0;padding:14px 0 2px;border-top:1px solid var(--navy);font-weight:700;color:var(--navy)}
+.hc .vs-total b{font-family:var(--head);font-size:1.55rem;font-weight:700;font-variant-numeric:tabular-nums}
+.hc .vs-today{margin:16px 0 0;font-size:1.12rem;color:var(--ink)}
+.hc .vs-today b{font-weight:700}
+.hc .vs-then{margin:6px 0 0;font-weight:700;color:var(--navy)}
+.hc .value-stack .btn-go{display:flex;width:100%;max-width:320px;margin:20px auto 0;padding:1rem 1.6rem;background:#15803d;color:#fff;font-size:1.05rem;font-weight:700;border-color:transparent;box-shadow:0 2px 10px rgba(21,128,61,.28)}
+.hc .value-stack .btn-go:hover{filter:brightness(1.08);color:#fff}
+.hc .value-stack .terms{margin:14px 0 0;text-align:center;font-size:.78rem;color:var(--muted)}
+.hc .value-stack .stack-note{margin:0 0 14px;color:var(--text)}
+.hc .value-stack .hi{color:var(--blue-dark)}
+.hc .hi{color:var(--blue-dark)}
 
 /* hiring check */
 .hc .chk-head{text-align:center;padding-top:34px}
@@ -248,10 +254,8 @@
 .hc .also-row .p{white-space:nowrap;font-weight:600;color:var(--blue-dark);font-size:.9rem;text-align:right}
 .hc .nlbl{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin:0 0 6px}
 .hc .notes{white-space:pre-wrap;font-size:.92rem;background:var(--off);border-radius:10px;padding:12px 14px;margin:0 0 14px}
-.hc .club-box{background:var(--grad-dark);color:#fff;border-radius:20px;padding:30px 28px;position:sticky;top:96px}
-.hc .club-box .btn{display:flex;width:100%;margin:22px 0 10px;padding:1rem 1.4rem;font-size:1.02rem;font-weight:700}
-.hc .club-box .alt{display:block;text-align:center}
-.hc .club-box .terms{margin-top:16px}
+.hc .results-stack{margin-top:0;position:sticky;top:96px}
+.hc .results-stack .btn-go{max-width:none}
 .hc .res-tools{display:flex;gap:10px;justify-content:center;margin-top:16px}
 .hc .res-tools .btn{padding:.7rem 1.1rem;font-size:.88rem}
 
@@ -260,7 +264,7 @@
   .hc-home .hc-hero{padding-top:64px;padding-bottom:64px}
   .hc .ways-grid{grid-template-columns:minmax(0,1fr)}
   .hc .res-grid{grid-template-columns:minmax(0,1fr)}
-  .hc .club-box{position:static}
+  .hc .results-stack{position:static}
 }
 @media (max-width:640px){
   .hc .wrap{padding-left:18px;padding-right:18px}
@@ -269,7 +273,7 @@
   .hc .big{font-size:2.8rem}
   .hc .bl span{display:block;margin-left:0}
   .hc .bv{font-size:1.05rem}
-  .hc .club{padding:28px 22px}
+  .hc .value-stack{padding:26px 20px}
   .hc .step-card{padding:28px 20px;border-radius:16px}
   .hc .hc-step h2{font-size:1.6rem}
   .hc .row2,.hc .tiles{grid-template-columns:1fr}
@@ -281,12 +285,9 @@
   .hc .also-row .p{text-align:left}
 }
 @media print{
-  #navbar,.mob-nav,footer,.hc .res-tools,.hc .pick-cta,.hc .sent,.hc .unsent,.hc .club-box .btn,.hc .club-box .alt{display:none!important}
+  #navbar,.mob-nav,footer,.hc .res-tools,.hc .pick-cta,.hc .sent,.hc .unsent,.hc .value-stack .btn{display:none!important}
   body,.hc{background:#fff}
   .hc .card{box-shadow:none}
   .hc .res-grid{grid-template-columns:1fr}
-  .hc .club-box{position:static;background:#fff;color:var(--ink);border:1px solid var(--border)}
-  .hc .club-box h3,.hc .club-box .deal,.hc .club-box .deal b,.hc .club-box .terms,.hc .perks li{color:var(--ink)}
-  .hc .club-box .hi{color:var(--blue-dark)}
-  .hc .perks li{border-color:var(--border)}
+  .hc .results-stack{position:static;box-shadow:none}
 }
