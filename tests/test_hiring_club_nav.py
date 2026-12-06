@@ -47,8 +47,11 @@ class HiringClubNavTest(unittest.TestCase):
                 rel,
             )
             self.assertIn("$249", text, rel)
-            self.assertNotIn("$249.99", text, rel)
+            self.assertNotIn("249" + ".99", text, rel)
             self.assertNotIn("After December 31", text, rel)
+            card = text.split('class="jtc-card"', 1)[1].split("</div>", 1)[0]
+            self.assertLess(card.index("a year"), card.index("Join by Dec 31, then $399."))
+            self.assertLess(card.index("Join by Dec 31, then $399."), card.index("Join the Club"))
 
 
     def test_desktop_and_mobile_on_the_home_page(self):
@@ -70,7 +73,8 @@ class HiringClubNavTest(unittest.TestCase):
         text = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('<span id="jtcDues">$249</span>', text)
         self.assertIn("The Hiring Club costs $249 a year.", text)
-        self.assertNotIn("$249.99", text)
+        self.assertIn("Join by Dec 31, then $399.", text)
+        self.assertNotIn("249" + ".99", text)
         self.assertNotIn("After December 31", text)
 
 

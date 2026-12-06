@@ -10,7 +10,6 @@
 (() => {
   "use strict";
   const API = "https://100xrecruiting.com/api/public/inquiry";
-  const JOIN = "https://100xrecruiting.com/hiring-club/join?b=northpoint";
   const CONTACT = "/#contact";
   const EXEC = "/executive-search/";
   const PHONE = '<a href="tel:+16787775627">678.777.5627</a>';
@@ -399,20 +398,9 @@
           ${notes}
         </div>
         <aside>
-          <div class="club-box">
-            <span class="tag tag-dark">Founding member offer</span>
-            <h3>Join the Hiring Club for $249.</h3>
-            <p class="deal">Founding members pay <b>$249 a year</b>.</p>
-            <p class="deal">${clubLine}</p>
-            <ul class="perks">
-              <li>20% placement fee, not 25%</li>
-              <li>Member temp rate: pay rate × 1.5</li>
-              <li>Today's top candidate</li>
-              <li>Candidate Alerts by email</li>
-              <li>Live office hours with a recruiting manager, Tue &amp; Thu 10:30 AM Eastern</li>
-            </ul>
-            <a class="btn btn-teal" href="${JOIN}">Join for $249 <span aria-hidden="true">→</span></a>
-            <p class="terms">The founding member price is for our first members. No card today: billing starts when a recruiting manager confirms your membership.</p>
+          <div class="value-stack results-stack">
+            <p class="stack-note">${clubLine}</p>
+            ${$("#join").innerHTML}
           </div>
           <div class="res-tools">
             <button type="button" class="btn btn-ghost" id="printBtn">Save as PDF</button>

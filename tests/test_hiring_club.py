@@ -49,8 +49,13 @@ class HiringClubPageTest(unittest.TestCase):
         html = _read('hiring-club.html')
         js = _read('js/hiring-club.js')
         for text in ('Hiring Club members pay 20% of first-year salary. Everyone else pays 25%.',
-                     '20% placement fee, not 25%', 'Pay rate × 1.5', '60-day replacement guarantee',
-                     '$0</b>conversion fee after 1,000 hours'):
+                     'Member placement fee, 20% instead of 25%, on a $70,000 hire',
+                     'Pay rate × 1.5', '60-day replacement guarantee',
+                     '$0</b>conversion fee after 1,000 hours',
+                     'Total value:', '$8,387',
+                     'Your price today:', '$249 a year',
+                     'Join by Dec 31, then $399.',
+                     'Always-On Recruiting with our AI Recruiting Agent'):
             self.assertIn(text, html)
         self.assertNotIn('$399.99', html)
         self.assertNotIn('$49.99', html)
@@ -59,13 +64,17 @@ class HiringClubPageTest(unittest.TestCase):
         self.assertIn('const DUES = 249, MEM = 0.20, STD = 0.25, MULT = 1.5', js)
 
     def test_club_copy_rules(self):
-        # club-copy-models-cnbc: the price goes in the button, never "Ask to join"; the founding fine print.
+        # The salary slider keeps "Join for $249". The join block has one "Join the Club" button.
+        # The hiring-check results reuse that block, so the offer is not written a second time.
         html = _read('hiring-club.html')
         js = _read('js/hiring-club.js')
-        for text in (html, js):
-            self.assertIn('Join for $249', text)
-            self.assertNotIn('ask to join', text.lower())
-            self.assertIn('No card today: billing starts when a recruiting manager confirms your membership.', text)
+        self.assertIn('Join for $249', html)
+        self.assertIn('>Join the Club</a>', html)
+        self.assertEqual(html.count('>Join the Club</a>'), 1)
+        self.assertNotIn('ask to join', html.lower())
+        self.assertNotIn('ask to join', js.lower())
+        self.assertIn('No card today: billing starts when a recruiting manager confirms your membership.', html)
+        self.assertIn('$("#join").innerHTML', js)
         self.assertIn('https://100xrecruiting.com/hiring-club/join?b=northpoint', html)
 
     def test_no_outside_names(self):
@@ -80,7 +89,7 @@ class HiringClubPageTest(unittest.TestCase):
         # NorthPoint keeps its own pricing, but the club is never "the NorthPoint (Search Group) Hiring Club".
         for rel in ('hiring-club.html', 'index.html', 'js/hiring-club.js'):
             self.assertNotRegex(_read(rel), r'(?i)northpoint(\s+search\s+group)?\s+hiring\s+club', rel)
-        self.assertIn('<h3>Join the 100X Hiring Club for $249.</h3>', _read('hiring-club.html'))
+        self.assertIn('<h3>Join the 100X Hiring Club</h3>', _read('hiring-club.html'))
 
     def test_answers_go_to_the_100x_inquiry_endpoint(self):
         js = _read('js/hiring-club.js')
@@ -103,8 +112,8 @@ class HiringClubPageTest(unittest.TestCase):
         for el in ('salOut', 'feeMem', 'feeStd', 'barMem', 'barStd', 'calcHires', 'answer', 'answerSub', 'tempLine', 'execLine'):
             self.assertEqual(html.count(f'id="{el}"'), 1, el)
         self.assertIn('Hiring Club members pay 20% of first-year salary. Everyone else pays 25%.', html)
-        self.assertIn('/css/hiring-club.css?v=2', html)
-        self.assertIn('/js/hiring-club.js?v=4', html)
+        self.assertIn('/css/hiring-club.css?v=3', html)
+        self.assertIn('/js/hiring-club.js?v=5', html)
         self.assertIn('Join for $249', html)
         self.assertIn('The Hiring Club costs $249 a year.', html)
         self.assertNotIn('Take the 3-minute hiring check', html)
@@ -128,8 +137,41 @@ class HiringClubPageTest(unittest.TestCase):
     def test_both_pages_load_the_same_versions(self):
         for rel in ('index.html', 'hiring-club.html'):
             html = _read(rel)
-            self.assertIn('/css/hiring-club.css?v=2', html, rel)
-            self.assertIn('/js/hiring-club.js?v=4', html, rel)
+            self.assertIn('/css/hiring-club.css?v=3', html, rel)
+            self.assertIn('/js/hiring-club.js?v=5', html, rel)
+
+    def test_value_stack_and_no_old_offer(self):
+        # Gus 12-06: exact stack dollars, the Dec 31 line, and none of the retired offer language.
+        banned_price = "249" + ".99"
+        banned_phrase = "founding" + " member"
+        rows = (
+            ('First Look at Our Candidates (live candidate stream, today\'s top candidate, Candidate Alerts)', '$1,680'),
+            ('Member placement fee, 20% instead of 25%, on a $70,000 hire', '$3,500'),
+            ('Recruiter Office Hours, Tuesdays and Thursdays, 10:30 AM ET', '$1,200'),
+            ('Market News, salary benchmarks, and your org chart with BLS stats', '$499'),
+            ('Candidate Screener', '$1,188'),
+            ('100X Chrome extension', '$240'),
+            ('Always-On Recruiting with our AI Recruiting Agent', '$80'),
+        )
+        html = _read('hiring-club.html')
+        for label, amount in rows:
+            self.assertIn(label, html)
+            self.assertIn(amount, html)
+        self.assertNotIn('Scout', html)
+        self.assertNotIn('Scout', _read('js/hiring-club.js'))
+        root = site.BASE
+        hits = []
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d not in ('.git', '__pycache__')]
+            for name in filenames:
+                if os.path.splitext(name)[1].lower() not in ('.html', '.js', '.css', '.py', '.txt', '.md'):
+                    continue
+                path = os.path.join(dirpath, name)
+                with open(path, encoding='utf-8') as fh:
+                    text = fh.read()
+                if banned_phrase in text.lower() or banned_price in text:
+                    hits.append(os.path.relpath(path, root))
+        self.assertEqual(hits, [])
 
     def test_site_links_open_the_page(self):
         for rel in _PAGES_WITH_CLUB_LINK:
