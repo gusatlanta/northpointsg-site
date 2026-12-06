@@ -1,7 +1,7 @@
 /* HIRING_CLUB_CHECK_v1 (Gus 12-03): the Hiring Club pricing page and 3-minute hiring check at /hiring-club.
    Prices: Hiring Club members 20% of first-year salary, everyone else 25%; member temp rate = pay rate x 1.5;
    temp-to-hire conversion fee = the placement fee prorated over the first 1,000 hours, $0 after; 60-day
-   replacement guarantee; club $249.99 a year founding (regularly $399.99) or $49.99 a month.
+   replacement guarantee; club $249 a year.
    Every rule sits under .hc so the site nav and footer (np.css) keep their own .btn, h1 and .pill styles.
    Class names np.css already uses for something else are renamed here: .hc-hero (np .hero is a dark band)
    and .hc-step (np .step centers its text). */

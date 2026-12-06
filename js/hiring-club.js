@@ -14,7 +14,7 @@
   const CONTACT = "/#contact";
   const EXEC = "/executive-search/";
   const PHONE = '<a href="tel:+16787775627">678.777.5627</a>';
-  const DUES = 249.99, MEM = 0.20, STD = 0.25, MULT = 1.5, TYPICAL = 1.7, HOURS = 2080;
+  const DUES = 249, MEM = 0.20, STD = 0.25, MULT = 1.5, TYPICAL = 1.7, HOURS = 2080;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -59,10 +59,10 @@
     $("#answer").textContent = calcHires === 1
       ? `On a ${usd(s)} hire, members save ${usd(save)}.`
       : `On ${calcHires >= 5 ? "5 or more" : calcHires} hires at ${usd(s)}, members save ${calcHires >= 5 ? "at least " : ""}${usd(total)}.`;
-    $("#answerSub").textContent = `The Hiring Club costs ${usdc(DUES)} a year. ${calcHires === 1 ? "One hire covers" : "These hires cover"} it ${Math.floor(total / DUES)} times over.`;
+    $("#answerSub").textContent = `The Hiring Club costs ${usd(DUES)} a year. ${calcHires === 1 ? "One hire covers" : "These hires cover"} it ${Math.floor(total / DUES)} times over.`;
     // JOIN_THE_CLUB_v1: the home page block reads the same DUES as the slider sentence above.
     const duesEl = $("#jtcDues");
-    if (duesEl) duesEl.textContent = usdc(DUES);
+    if (duesEl) duesEl.textContent = usd(DUES);
     const pay = s / HOURS;
     $("#tempLine").innerHTML = `Need someone sooner? A temp paid ${usdc(pay)} an hour bills at <b>${usdc(pay * MULT)} an hour</b> on the member temp rate.`;
     $("#execLine").hidden = s < 150000;
@@ -401,8 +401,8 @@
         <aside>
           <div class="club-box">
             <span class="tag tag-dark">Founding member offer</span>
-            <h3>Join the Hiring Club for $249.99.</h3>
-            <p class="deal">Founding members pay <b>$249.99 a year</b>, regularly $399.99. <b class="hi">Save $150.</b></p>
+            <h3>Join the Hiring Club for $249.</h3>
+            <p class="deal">Founding members pay <b>$249 a year</b>.</p>
             <p class="deal">${clubLine}</p>
             <ul class="perks">
               <li>20% placement fee, not 25%</li>
@@ -411,8 +411,7 @@
               <li>Candidate Alerts by email</li>
               <li>Live office hours with a recruiting manager, Tue &amp; Thu 10:30 AM Eastern</li>
             </ul>
-            <a class="btn btn-teal" href="${JOIN}">Join for $249.99 <span aria-hidden="true">→</span></a>
-            <a class="alt" href="${JOIN}">Or become a member for $49.99 a month</a>
+            <a class="btn btn-teal" href="${JOIN}">Join for $249 <span aria-hidden="true">→</span></a>
             <p class="terms">The founding member price is for our first members. No card today: billing starts when a recruiting manager confirms your membership.</p>
           </div>
           <div class="res-tools">

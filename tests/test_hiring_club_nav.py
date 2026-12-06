@@ -46,7 +46,9 @@ class HiringClubNavTest(unittest.TestCase):
                 text,
                 rel,
             )
-            self.assertIn("$249.99", text, rel)
+            self.assertIn("$249", text, rel)
+            self.assertNotIn("$249.99", text, rel)
+            self.assertNotIn("After December 31", text, rel)
 
 
     def test_desktop_and_mobile_on_the_home_page(self):
@@ -55,20 +57,21 @@ class HiringClubNavTest(unittest.TestCase):
         mob = text.split('id="mobNav"', 1)[1].split("</div>", 1)[0]
         self.assertIn(PILL, desk)
         self.assertIn(PILL, mob)
-        # The salary slider stays as it was, with its four buttons.
         self.assertIn("Slide to the salary.", text)
-        self.assertIn("Take the 3-minute hiring check", text)
-        self.assertIn("See all three ways to hire", text)
-        self.assertIn("Join for $249.99", text)
-        self.assertIn("Get my hiring check", text)
+        self.assertIn("Join for $249", text)
+        self.assertNotIn("Take the 3-minute hiring check", text)
+        self.assertNotIn("See all three ways to hire", text)
+        self.assertNotIn("Get my hiring check", text)
 
     def test_price_comes_from_the_slider_dues(self):
         js = (ROOT / "js" / "hiring-club.js").read_text(encoding="utf-8")
-        self.assertIn("const DUES = 249.99", js)
-        self.assertIn('duesEl.textContent = usdc(DUES)', js)
+        self.assertIn("const DUES = 249", js)
+        self.assertIn("duesEl.textContent = usd(DUES)", js)
         text = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<span id="jtcDues">$249.99</span>', text)
-        self.assertIn("After December 31, a year is $399.", text)
+        self.assertIn('<span id="jtcDues">$249</span>', text)
+        self.assertIn("The Hiring Club costs $249 a year.", text)
+        self.assertNotIn("$249.99", text)
+        self.assertNotIn("After December 31", text)
 
 
 if __name__ == "__main__":
