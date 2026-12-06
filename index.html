@@ -701,6 +701,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#divisions">Specialties</a></li>
       <li><a href="#process">How We Work</a></li>
+      <li><a href="/hiring-club" style="font-weight:700;white-space:nowrap;">Hiring Club<span style="display:inline-block;margin-left:.35rem;padding:.08rem .45rem;border-radius:999px;background:#2563eb;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.06em;vertical-align:super;">JOIN</span></a></li>
       <li><a href="#contact">Contact</a></li>
       <li class="nav-drop" id="insightsItem">
         <button type="button" class="nav-drop-btn" id="insightsBtn" aria-expanded="false" aria-controls="insightsMenu">Hiring Insights</button>
@@ -746,6 +747,7 @@
   <a href="#about">About</a>
   <a href="#divisions">Specialties</a>
   <a href="#process">How We Work</a>
+  <a href="/hiring-club" style="font-weight:700;white-space:nowrap;">Hiring Club<span style="display:inline-block;margin-left:.35rem;padding:.08rem .45rem;border-radius:999px;background:#2563eb;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.06em;vertical-align:super;">JOIN</span></a>
   <a href="#contact">Contact</a>
   <div class="mob-insights">
     <button type="button" class="mob-insights-btn" id="mobInsightsBtn" aria-expanded="false" aria-controls="mobInsightsPanel">Hiring Insights</button>
@@ -868,6 +870,44 @@
     </div>
   </section>
 </div>
+
+<style>
+  /* JOIN_THE_CLUB_v1: white band, brand ink and blue, one green button. */
+  .jtc{background:#fff;color:var(--ink,#0e2240);border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;}
+  .jtc-inner{max-width:1100px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:1.35fr .85fr;gap:40px;align-items:center;}
+  .jtc-kicker{margin:0 0 8px;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue,#1a76a7);}
+  .jtc h2{margin:0 0 16px;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;color:var(--ink,#0e2240);}
+  .jtc ul{margin:0;padding:0;list-style:none;}
+  .jtc li{position:relative;padding:0 0 12px 26px;color:#334155;line-height:1.45;}
+  .jtc li:before{content:"";position:absolute;left:0;top:.35rem;width:14px;height:8px;border-left:2px solid #15803d;border-bottom:2px solid #15803d;transform:rotate(-45deg);}
+  .jtc-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px 24px;box-shadow:0 10px 28px rgba(15,23,42,.06);}
+  .jtc-price{margin:0;font-size:2.6rem;font-weight:700;line-height:1;color:var(--ink,#0e2240);}
+  .jtc-per{font-size:1rem;font-weight:600;color:#64748b;}
+  .jtc-later{margin:.7rem 0 1.1rem;color:#475569;font-size:.95rem;}
+  a.jtc-btn,a.jtc-btn:hover{display:block;text-align:center;background:#15803d;color:#fff;font-weight:800;border-radius:999px;padding:14px 18px;text-decoration:none;}
+  @media(max-width:800px){.jtc-inner{grid-template-columns:1fr;padding:36px 18px;gap:24px;}}
+</style>
+
+<!-- JOIN_THE_CLUB_v1. Headline and bullets are the northpoint door in hiring_club.JOIN_PITCH. The $249.99 is js/hiring-club.js DUES, the same number the salary slider prints. The $399 is hiring_club.OFFER year (39900 cents) after 2026-12-31. -->
+<section class="jtc" id="join-the-club" aria-labelledby="jtcH">
+  <div class="jtc-inner">
+    <div>
+      <p class="jtc-kicker">Hiring Club</p>
+      <h2 id="jtcH">Stop Guessing on Your Next Hire</h2>
+      <ul>
+        <li>Stop sorting résumés that miss the mark. Every day, see the best candidate for your open job within 25 miles.</li>
+        <li>Stop hoping the right person applies. See new matches for your job on your page every week.</li>
+        <li>Skip the back-and-forth. Click once and our recruiter sets up the interview.</li>
+        <li>Get a second set of eyes. Bring any open job to live office hours, Tuesdays and Thursdays at 10:30 AM ET.</li>
+      </ul>
+    </div>
+    <div class="jtc-card">
+      <p class="jtc-price"><span id="jtcDues">$249.99</span> <span class="jtc-per">a year</span></p>
+      <p class="jtc-later">After December 31, a year is $399.</p>
+      <a class="jtc-btn" href="https://100xrecruiting.com/hiring-club/join?b=northpoint">Join the Club</a>
+    </div>
+  </div>
+</section>
 
 <!-- SERVICES -->
 <section class="section services" id="services">

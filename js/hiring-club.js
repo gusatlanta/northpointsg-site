@@ -60,6 +60,9 @@
       ? `On a ${usd(s)} hire, members save ${usd(save)}.`
       : `On ${calcHires >= 5 ? "5 or more" : calcHires} hires at ${usd(s)}, members save ${calcHires >= 5 ? "at least " : ""}${usd(total)}.`;
     $("#answerSub").textContent = `The Hiring Club costs ${usdc(DUES)} a year. ${calcHires === 1 ? "One hire covers" : "These hires cover"} it ${Math.floor(total / DUES)} times over.`;
+    // JOIN_THE_CLUB_v1: the home page block reads the same DUES as the slider sentence above.
+    const duesEl = $("#jtcDues");
+    if (duesEl) duesEl.textContent = usdc(DUES);
     const pay = s / HOURS;
     $("#tempLine").innerHTML = `Need someone sooner? A temp paid ${usdc(pay)} an hour bills at <b>${usdc(pay * MULT)} an hour</b> on the member temp rate.`;
     $("#execLine").hidden = s < 150000;
