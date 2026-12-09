@@ -13,7 +13,7 @@
   const CONTACT = "/#contact";
   const EXEC = "/executive-search/";
   const PHONE = '<a href="tel:+16787775627">678.777.5627</a>';
-  const DUES = 249, MEM = 0.20, STD = 0.25, MULT = 1.5, TYPICAL = 1.7, HOURS = 2080;
+  const DUES = 995, MEM = 0.20, STD = 0.25, MULT = 1.5, TYPICAL = 1.7, HOURS = 2080;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
