@@ -465,3 +465,16 @@
     .mob-insights-panel p { font-size: .92rem; line-height: 1.55; color: var(--text); margin: 0 0 14px; }
     .mob-nav .mob-insights-panel a.btn { display: inline-flex; margin-bottom: 14px; border-bottom: none; padding: 10px 18px; color: #fff; font-size: .86rem; }
     .mob-nav .mob-insights-panel .insights-links a { padding: 10px 0; border-bottom: none; font-size: .95rem; font-weight: 500; }
+
+/* BRAND_BAND_v1 (Gus 2026-12-08, picked logo "Option C": "put Option C on the website"):
+   navy band, white name, orange arrow - the colors of our one-page candidate profile. */
+nav#navbar { background: #0e3d7e; border-bottom: 3px solid #f47230; }
+nav#navbar.scrolled { box-shadow: 0 4px 20px rgba(14,34,64,.28); }
+nav#navbar .brand-name { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #ffffff; -webkit-text-fill-color: #ffffff; }
+nav#navbar .brand-group { color: #ffa36b; }
+nav#navbar .brand-group::before { background: #f47230; }
+nav#navbar .brand-tag { color: #c9d6ea; }
+nav#navbar .hamburger span { background: #ffffff; }
+nav#navbar .nav-links > li > a, nav#navbar .nav-drop-btn { color: #ffffff; }
+nav#navbar .nav-links > li > a:hover, nav#navbar .nav-drop-btn:hover, nav#navbar .nav-drop:hover > .nav-drop-btn, nav#navbar .nav-drop.open > .nav-drop-btn { color: #ffffff; background: rgba(255,255,255,.12); }
+nav#navbar .nav-ctas .btn-outline { color: #ffffff; border-color: rgba(255,255,255,.45); background: transparent; }
