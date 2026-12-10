@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV_HREF = "/hiring-club"
-JOIN_HREF = "https://100xrecruiting.com/hiring-club/join?b=northpoint"
+JOIN_HREF = "https://100xrecruiting.com/hiring-club/join?register=1&b=northpoint#join-form"
 PILL = (
     'href="' + NAV_HREF + '" style="font-weight:700;white-space:nowrap;">Hiring Club'
     '<span style="display:inline-block;margin-left:.35rem;padding:.08rem .45rem;'
@@ -46,13 +46,13 @@ class HiringClubNavTest(unittest.TestCase):
                 text,
                 rel,
             )
-            self.assertIn("$995", text, rel)  # CLUB_PRICE_995_v1
+            self.assertIn("$990 a year (two months free)", text, rel)  # CLUB_PRICE_99_990_v1
             self.assertNotIn("$249", text, rel)
             self.assertNotIn("249" + ".99", text, rel)
             self.assertNotIn("After December 31", text, rel)
             card = text.split('class="jtc-card"', 1)[1].split("</div>", 1)[0]
-            self.assertLess(card.index("a year"), card.index("One plan. A year of membership."))
-            self.assertLess(card.index("One plan. A year of membership."), card.index("Join the Club"))
+            self.assertLess(card.index("a month"), card.index("Or $990 a year (two months free)."))
+            self.assertLess(card.index("Or $990 a year (two months free)."), card.index("Join the Club"))
 
 
     def test_desktop_and_mobile_on_the_home_page(self):
@@ -62,18 +62,18 @@ class HiringClubNavTest(unittest.TestCase):
         self.assertIn(PILL, desk)
         self.assertIn(PILL, mob)
         self.assertIn("Slide to the salary.", text)
-        self.assertIn("Join for $995", text)
+        self.assertIn("Join from $99 a month", text)
         self.assertNotIn("Take the 3-minute hiring check", text)
         self.assertNotIn("See all three ways to hire", text)
         self.assertNotIn("Get my hiring check", text)
 
     def test_price_comes_from_the_slider_dues(self):
         js = (ROOT / "js" / "hiring-club.js").read_text(encoding="utf-8")
-        self.assertIn("const DUES = 995", js)
-        self.assertIn("duesEl.textContent = usd(DUES)", js)
+        self.assertIn("const MONTHLY = 99, DUES = 990", js)
+        self.assertIn("duesEl.textContent = usd(MONTHLY)", js)
         text = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<span id="jtcDues">$995</span>', text)
-        self.assertIn("The Hiring Club costs $995 a year.", text)
+        self.assertIn('<span id="jtcDues">$99</span>', text)
+        self.assertIn("The Hiring Club is $99 a month, or $990 a year (two months free).", text)
         self.assertNotIn("Join by Dec 31", text)
         self.assertNotIn("249" + ".99", text)
         self.assertNotIn("After December 31", text)

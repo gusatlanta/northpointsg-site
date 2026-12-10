@@ -2,7 +2,7 @@
    Prices: Hiring Club members 20% of first-year salary, everyone else 25%; member temp rate = pay rate x 1.5;
    temp-to-hire conversion fee = the placement fee prorated over the first 1,000 hours, $0 after; 60-day
    replacement guarantee. VALUE_STACK (Gus 12-06): the join block is a white value stack
-   totaling $8,387, today's price $249 a year, then $399 after Dec 31, and one green Join the Club button.
+   totaling $8,387, today's price $99 a month or $990 a year (two months free), and one green Join the Club button.
    Every rule sits under .hc so the site nav and footer (np.css) keep their own .btn, h1 and .pill styles.
    Class names np.css already uses for something else are renamed here: .hc-hero (np .hero is a dark band)
    and .hc-step (np .step centers its text). */

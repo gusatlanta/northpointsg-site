@@ -13,7 +13,7 @@
   const CONTACT = "/#contact";
   const EXEC = "/executive-search/";
   const PHONE = '<a href="tel:+16787775627">678.777.5627</a>';
-  const DUES = 995, MEM = 0.20, STD = 0.25, MULT = 1.5, TYPICAL = 1.7, HOURS = 2080;
+  const MONTHLY = 99, DUES = 990, MEM = 0.20, STD = 0.25, MULT = 1.5, TYPICAL = 1.7, HOURS = 2080;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -58,10 +58,10 @@
     $("#answer").textContent = calcHires === 1
       ? `On a ${usd(s)} hire, members save ${usd(save)}.`
       : `On ${calcHires >= 5 ? "5 or more" : calcHires} hires at ${usd(s)}, members save ${calcHires >= 5 ? "at least " : ""}${usd(total)}.`;
-    $("#answerSub").textContent = `The Hiring Club costs ${usd(DUES)} a year. ${calcHires === 1 ? "One hire covers" : "These hires cover"} it ${Math.floor(total / DUES)} times over.`;
+    $("#answerSub").textContent = `The Hiring Club is ${usd(MONTHLY)} a month, or ${usd(DUES)} a year (two months free). ${calcHires === 1 ? "One hire covers" : "These hires cover"} a year of membership ${Math.floor(total / DUES)} times over.`;
     // JOIN_THE_CLUB_v1: the home page block reads the same DUES as the slider sentence above.
     const duesEl = $("#jtcDues");
-    if (duesEl) duesEl.textContent = usd(DUES);
+    if (duesEl) duesEl.textContent = usd(MONTHLY);
     const pay = s / HOURS;
     $("#tempLine").innerHTML = `Need someone sooner? A temp paid ${usdc(pay)} an hour bills at <b>${usdc(pay * MULT)} an hour</b> on the member temp rate.`;
     $("#execLine").hidden = s < 150000;
