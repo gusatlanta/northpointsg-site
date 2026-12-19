@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV_HREF = "/hiring-club"
-JOIN_HREF = "https://100xrecruiting.com/hiring-club/join?register=1&b=northpoint#join-form"
+JOIN_HREF = "https://100xrecruiting.com/hiring-club/join"
 PILL = (
     'href="' + NAV_HREF + '" style="font-weight:700;white-space:nowrap;">Hiring Club'
     '<span style="display:inline-block;margin-left:.35rem;padding:.08rem .45rem;'
@@ -42,17 +42,17 @@ class HiringClubNavTest(unittest.TestCase):
             self.assertIn('id="join-the-club"', text, rel)
             self.assertEqual(text.count('class="jtc-btn"'), 1, rel)
             self.assertIn(
-                'class="jtc-btn" href="' + JOIN_HREF + '">Join the Club</a>',
+                'class="jtc-btn" href="' + JOIN_HREF + '">Start Your 14-Day Free Trial (No Card Needed)</a>',
                 text,
                 rel,
             )
-            self.assertIn("$990 a year (two months free)", text, rel)  # CLUB_PRICE_99_990_v1
+            self.assertIn("$990 a year (2 months free)", text, rel)  # CLUB_PRICE_99_990_v1
             self.assertNotIn("$249", text, rel)
             self.assertNotIn("249" + ".99", text, rel)
             self.assertNotIn("After December 31", text, rel)
             card = text.split('class="jtc-card"', 1)[1].split("</div>", 1)[0]
-            self.assertLess(card.index("a month"), card.index("Or $990 a year (two months free)."))
-            self.assertLess(card.index("Or $990 a year (two months free)."), card.index("Join the Club"))
+            self.assertLess(card.index("a month"), card.index("Or $990 a year (2 months free)."))
+            self.assertLess(card.index("Or $990 a year (2 months free)."), card.index("Start Your 14-Day Free Trial (No Card Needed)"))
 
 
     def test_desktop_and_mobile_on_the_home_page(self):
@@ -61,8 +61,8 @@ class HiringClubNavTest(unittest.TestCase):
         mob = text.split('id="mobNav"', 1)[1].split("</div>", 1)[0]
         self.assertIn(PILL, desk)
         self.assertIn(PILL, mob)
-        self.assertIn("Slide to the salary.", text)
-        self.assertIn("Join from $99 a month", text)
+        self.assertIn("Hiring in Atlanta? See matched candidates today. Have one working next week.", text)
+        self.assertIn("Start Your 14-Day Free Trial (No Card Needed)", text)
         self.assertNotIn("Take the 3-minute hiring check", text)
         self.assertNotIn("See all three ways to hire", text)
         self.assertNotIn("Get my hiring check", text)
@@ -73,7 +73,7 @@ class HiringClubNavTest(unittest.TestCase):
         self.assertIn("duesEl.textContent = usd(MONTHLY)", js)
         text = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('<span id="jtcDues">$99</span>', text)
-        self.assertIn("The Hiring Club is $99 a month, or $990 a year (two months free).", text)
+        self.assertIn("The Hiring Club is $99 a month, or $990 a year (2 months free).", text)
         self.assertNotIn("Join by Dec 31", text)
         self.assertNotIn("249" + ".99", text)
         self.assertNotIn("After December 31", text)

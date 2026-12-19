@@ -58,7 +58,7 @@
     $("#answer").textContent = calcHires === 1
       ? `On a ${usd(s)} hire, members save ${usd(save)}.`
       : `On ${calcHires >= 5 ? "5 or more" : calcHires} hires at ${usd(s)}, members save ${calcHires >= 5 ? "at least " : ""}${usd(total)}.`;
-    $("#answerSub").textContent = `The Hiring Club is ${usd(MONTHLY)} a month, or ${usd(DUES)} a year (two months free). ${calcHires === 1 ? "One hire covers" : "These hires cover"} a year of membership ${Math.floor(total / DUES)} times over.`;
+    $("#answerSub").textContent = `The Hiring Club is ${usd(MONTHLY)} a month, or ${usd(DUES)} a year (2 months free). ${calcHires === 1 ? "One hire covers" : "These hires cover"} a year of membership ${Math.floor(total / DUES)} times over.`;
     // JOIN_THE_CLUB_v1: the home page block reads the same DUES as the slider sentence above.
     const duesEl = $("#jtcDues");
     if (duesEl) duesEl.textContent = usd(MONTHLY);
@@ -186,12 +186,12 @@
     return { pick, why: r[pick].why, chosen: false };
   }
 
-  const NAMES = { direct: "Direct placement", temp: "A temp through our back office", try: "Temp to hire" };
+  const NAMES = { direct: "Direct Hire", temp: "A temp through our back office", try: "Temp to hire" };
   const LABELS = {
     ptft: { ft: "Full-time", pt: "Part-time" },
     where: { onsite: "On-site", hybrid: "Hybrid", remote: "Remote" },
     who: { owner: "The owner or CEO", office: "An office manager, controller or admin, on top of their job", hr: "Their HR person or team", agency: "They use staffing agencies" },
-    help: { direct: "Direct placement", temp: "A temp through our back office", try: "Temp to hire", unsure: "Not sure" },
+    help: { direct: "Direct Hire", temp: "A temp through our back office", try: "Temp to hire", unsure: "Not sure" },
     pri: { speed: "Speed", cost: "Keeping the cost down", fit: "Getting the fit right", try: "Trying them first", payroll: "Payroll off my desk", early: "Seeing strong candidates early" },
     when: { week: "This week", month: "Within a month", quarter: "This quarter", plan: "Just planning" }
   };
@@ -281,7 +281,7 @@
 
     let why = "";
     if (!rec.chosen) {
-      const reasons = rec.why.length ? rec.why : ["nothing pointed to a temp, so a direct placement is the simplest path"];
+      const reasons = rec.why.length ? rec.why : ["nothing pointed to a temp, so Direct Hire is the simplest path"];
       why += `<p class="why-lead">You weren't sure, so we went by your answers: ${esc(joinAnd(reasons))}.</p>`;
     }
     why += `<p class="why">${BASE[pick]}</p>`;
@@ -335,7 +335,7 @@
     const MATTERS = {
       speed: `<b>Speed.</b> Give your recruiting manager your start date on the intake call. Members can also bring the search to live office hours, Tue &amp; Thu 10:30 AM Eastern.`,
       cost: `<b>Cost.</b> Members pay 20%, not 25%. On this hire that's ${usd(save)} less.`,
-      fit: `<b>Getting the fit right.</b> Every direct placement comes with a 60-day replacement guarantee, no charge.`,
+      fit: `<b>Getting the fit right.</b> Every Direct Hire comes with a 60-day replacement guarantee, no charge.`,
       try: `<b>Trying them first.</b> With temp to hire, the conversion fee is $0 after 1,000 hours.`,
       payroll: `<b>Payroll off your desk.</b> Temps are W-2 employees of our back office. Payroll, employer taxes and insurance are ours.`,
       early: `<b>Seeing candidates early.</b> Members get Today's top candidate and Candidate Alerts by email.`
@@ -345,7 +345,7 @@
       : "";
 
     const ALSO = {
-      direct: ["Direct placement", "They join your payroll on day one.", `${usd(mem)} member · ${usd(std)} everyone else`],
+      direct: ["Direct Hire", "They join your payroll on day one.", `${usd(mem)} member · ${usd(std)} everyone else`],
       temp: ["A temp through our back office", "Someone soon, off your payroll.", `${usdc(bill)} an hour, member rate`],
       try: ["Temp to hire", "Try them first, then hire them.", "$0 conversion fee after 1,000 hours"]
     };
@@ -438,7 +438,7 @@
     }
     // The hashes match no element id (hcCheck, hcResults), so the browser doesn't scroll a view under the sticky nav.
     if (inCheck || h === "#pricing") window.scrollTo(0, 0);
-    document.title = inCheck ? "Hiring Check | NorthPoint Search Group" : "What Will Your Next Hire Cost? | NorthPoint Search Group";
+    document.title = inCheck ? "Hiring Check | NorthPoint Search Group" : "Hiring in Atlanta? See Matched Candidates Today | NorthPoint Search Group";
   }
   window.addEventListener("hashchange", route);
   route();

@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 
-HEAD = "Never Start From Scratch Every Time You Need to Hire."
+HEAD = "Hiring in Atlanta? See matched candidates today. Have one working next week."
 
 
 class ClubHeadline(unittest.TestCase):

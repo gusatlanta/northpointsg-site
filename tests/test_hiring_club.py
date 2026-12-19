@@ -33,6 +33,10 @@ class HiringClubPageTest(unittest.TestCase):
         self.assertIn('/js/human-check.js', html)
         self.assertIn('/js/hiring-club.js', html)
         self.assertIn('id="chkForm"', html)
+        self.assertIn('Hiring in Atlanta? See matched candidates today. Have one working next week.', html)
+        self.assertIn('Start Your 14-Day Free Trial (No Card Needed)', html)
+        self.assertIn('https://100xrecruiting.com/hiring-club/join', html)
+        self.assertNotIn('skool.com', html.lower())
 
     def test_aliases_redirect_to_the_clean_url(self):
         for path in ('/hiring-club.html?utm_source=x', '/hiring-club/?utm_source=x'):
@@ -53,7 +57,7 @@ class HiringClubPageTest(unittest.TestCase):
                      'Pay rate × 1.5', '60-day replacement guarantee',
                      '$0</b>conversion fee after 1,000 hours',
                      'Total value:', '$8,387',
-                     'Your price:', '$99 a month, or $990 a year (two months free)',
+                     'Your price:', '$99 a month, or $990 a year (2 months free)',
                      'Always-On Recruiting with our AI Recruiting Agent'):
             self.assertIn(text, html)
         self.assertNotIn('$399.99', html)
@@ -64,18 +68,33 @@ class HiringClubPageTest(unittest.TestCase):
         self.assertIn('const MONTHLY = 99, DUES = 990, MEM = 0.20, STD = 0.25, MULT = 1.5', js)
 
     def test_club_copy_rules(self):
-        # The salary slider keeps "Join from $99 a month". The join block has one "Join the Club" button.
-        # The hiring-check results reuse that block, so the offer is not written a second time.
+        # OFFER_COACH_v1 (Gus 12-19): one primary trial CTA, native checkout, approved offer copy.
         html = _read('hiring-club.html')
         js = _read('js/hiring-club.js')
-        self.assertIn('Join from $99 a month', html)
-        self.assertIn('>Join the Club</a>', html)
-        self.assertEqual(html.count('>Join the Club</a>'), 1)
+        offer = html.split('id="hcOffer"', 1)[1].split('id="hcPricing"', 1)[0]
+        self.assertIn('Hiring in Atlanta? See matched candidates today. Have one working next week.', offer)
+        self.assertIn('Start a temp through our back office at 1.5x pay rate with zero conversion fee after 1,000 hours, or hire direct at 20% instead of 25%. Our recruiters have been talking to candidates since 2003.', offer)
+        self.assertIn('$99 a month, or $990 a year (2 months free). 100% of your membership fees come off your first Direct Hire fee.', offer)
+        self.assertIn('$30/hr temp bills at $45/hr (1.5x) instead of $51/hr (typical 70% markup). Save $240 a week, and pay $0 conversion fee after 1,000 hours.', offer)
+        self.assertIn('20% instead of 25%. Save $3,500 on one $70,000 hire, plus your Club fees credited back.', offer)
+        self.assertEqual(offer.count('class="btn btn-go"'), 1)
+        self.assertIn('href="https://100xrecruiting.com/hiring-club/join">Start Your 14-Day Free Trial (No Card Needed)</a>', html)
+        self.assertNotIn('Join from $99 a month', html)
+        self.assertNotIn('>Join the Club</a>', html)
+        self.assertNotIn('Take the 3-minute hiring check <span', html)
+        self.assertNotIn('Talk to a recruiting manager', offer)
         self.assertNotIn('ask to join', html.lower())
         self.assertNotIn('ask to join', js.lower())
-        self.assertIn('No card today: billing starts when a recruiting manager confirms your membership.', html)
+        self.assertIn('14-day free trial. No card needed.', html)
         self.assertIn('$("#join").innerHTML', js)
-        self.assertIn('https://100xrecruiting.com/hiring-club/join?register=1&b=northpoint#join-form', html)
+        self.assertIn('https://100xrecruiting.com/hiring-club/join', html)
+        self.assertNotIn('skool.com', html.lower())
+        self.assertNotIn('Direct placement', html)
+        self.assertNotIn('Direct placement', js)
+        self.assertNotIn('since 2005', html)
+        self.assertIn('since 2003', html)
+        self.assertNotRegex(html.lower(), r'30[- ]second')
+        self.assertNotIn('guaranteed', html.lower())
 
     def test_no_outside_names(self):
         # Gus: make it for NorthPoint Search Group, no mention of the firm or person it was modeled on.
@@ -111,15 +130,15 @@ class HiringClubPageTest(unittest.TestCase):
         self.assertIn('<input type="range" id="sal" min="30000" max="200000" step="1000" value="70000">', html)
         for el in ('salOut', 'feeMem', 'feeStd', 'barMem', 'barStd', 'calcHires', 'answer', 'answerSub', 'tempLine', 'execLine'):
             self.assertEqual(html.count(f'id="{el}"'), 1, el)
-        self.assertIn('Hiring Club members pay 20% of first-year salary. Everyone else pays 25%.', html)
-        self.assertIn('/css/hiring-club.css?v=3', html)
-        self.assertIn('/js/hiring-club.js?v=7', html)
-        self.assertIn('Join from $99 a month', html)
-        self.assertIn('The Hiring Club is $99 a month, or $990 a year (two months free).', html)
+        self.assertIn('Hiring in Atlanta? See matched candidates today. Have one working next week.', html)
+        self.assertIn('/css/hiring-club.css?v=4', html)
+        self.assertIn('/js/hiring-club.js?v=8', html)
+        self.assertIn('Start Your 14-Day Free Trial (No Card Needed)', html)
+        self.assertIn('The Hiring Club is $99 a month, or $990 a year (2 months free).', html)
         self.assertNotIn('Take the 3-minute hiring check', html)
         self.assertNotIn('See all three ways to hire', html)
         self.assertNotIn('Get my hiring check', html)
-        self.assertIn('https://100xrecruiting.com/hiring-club/join?register=1&b=northpoint#join-form', html)
+        self.assertIn('https://100xrecruiting.com/hiring-club/join', html)
         self.assertEqual(html.count('data-carry'), 0)
         self.assertNotIn('ask to join', html.lower())
         self.assertNotIn('id="chkForm"', html)
@@ -137,8 +156,8 @@ class HiringClubPageTest(unittest.TestCase):
     def test_both_pages_load_the_same_versions(self):
         for rel in ('index.html', 'hiring-club.html'):
             html = _read(rel)
-            self.assertIn('/css/hiring-club.css?v=3', html, rel)
-            self.assertIn('/js/hiring-club.js?v=7', html, rel)
+            self.assertIn('/css/hiring-club.css?v=4', html, rel)
+            self.assertIn('/js/hiring-club.js?v=8', html, rel)
 
     def test_value_stack_and_no_old_offer(self):
         # Gus 12-06: exact stack dollars, the Dec 31 line, and none of the retired offer language.
