@@ -13,6 +13,7 @@ _MAIN_PAGES = (
     "/hire-talent",
     "/hire-talent/results",
     "/hiring-club",
+    "/salary-guide",
     "/marketing-recruiters.html",
     "/sales-recruiters.html",
     "/hr-recruiters.html",
@@ -45,6 +46,10 @@ def _html_paths():
             # hiring-club.html is served at the clean URL /hiring-club.
             if rel == "hiring-club.html":
                 paths.append("/hiring-club")
+                continue
+            # salary-guide.html is served at the clean URL /salary-guide.
+            if rel == "salary-guide.html":
+                paths.append("/salary-guide")
                 continue
             loc = rel[: -len("index.html")] if name == "index.html" else rel
             paths.append("/" + loc)

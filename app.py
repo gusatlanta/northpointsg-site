@@ -143,6 +143,9 @@ def sitemap():
             # HIRING_CLUB_CHECK_v1: the file is hiring-club.html; the public URL is /hiring-club.
             elif rel == 'hiring-club.html':
                 loc = 'hiring-club'
+            # SALARY_GUIDE_2027_v1: the file is salary-guide.html; the public URL is /salary-guide.
+            elif rel == 'salary-guide.html':
+                loc = 'salary-guide'
             else:
                 loc = rel[:-len('index.html')] if name == 'index.html' else rel
             urls.append((f"{_site_url()}/{loc}", lastmod(full), 'monthly', '0.8'))
@@ -323,6 +326,20 @@ def hiring_club():
 @app.route('/hiring-club.html')
 def hiring_club_alias():
     return _redirect_keeping_query('/hiring-club')
+
+
+# SALARY_GUIDE_2027_v1: the 2027 salary guides (pick a guide, see the typical asks, get the PDF).
+# The file is salary-guide.html; the public URL is /salary-guide. The form posts to 100X's
+# /api/public/salary-guide with brand wf and the "Verify you are human" box (data-human-check).
+@app.route('/salary-guide')
+def salary_guide():
+    return _serve_text('salary-guide.html', 'text/html')
+
+
+@app.route('/salary-guide/')
+@app.route('/salary-guide.html')
+def salary_guide_alias():
+    return _redirect_keeping_query('/salary-guide')
 
 
 # HIRE_TALENT_RESULTS_v1: the results page, same as Staff Financial's
