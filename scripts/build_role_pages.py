@@ -159,7 +159,7 @@ NAV = f"""<nav id="navbar">
 
 FOOTER_BRAND_P = ("<p>NorthPoint places HR, finance and accounting, administrative, operations, sales, "
                   "marketing, paralegal, production and manufacturing talent across metro Atlanta and "
-                  "nationwide. Building teams that last since 2005.</p>")
+                  "nationwide. Building teams that last since 2003.</p>")
 
 
 def footer_positions_col(indent: str = "      ") -> str:
@@ -569,7 +569,7 @@ PRACTICES_NEW = ('<a href="/hr-recruiters.html">HR and recruiting</a>, '
                  '<a href="/finance-recruiters.html">finance and accounting</a>, '
                  '<a href="/operations-recruiters.html">operations</a> and '
                  '<a href="/manufacturing-recruiters.html">manufacturing and production</a> practices.')
-FOOTER_P_RE = re.compile(r'(<div class="footer-brand">.*?)<p>[^<]*Building teams that last since 2005\.</p>', re.S)
+FOOTER_P_RE = re.compile(r'(<div class="footer-brand">.*?)<p>[^<]*Building teams that last since 200[35]\.</p>', re.S)
 FOOTER_COL_RE = re.compile(r'<div class="footer-col">\s*<h4>(?:Recruiting|Positions We Place)</h4>\s*<ul>.*?</ul>\s*</div>', re.S)
 
 

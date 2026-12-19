@@ -170,7 +170,7 @@ class HiringClubPageTest(unittest.TestCase):
             ('Market News, salary benchmarks, and your org chart with BLS stats', '$499'),
             ('Candidate Screener', '$1,188'),
             ('100X Chrome extension', '$240'),
-            ('Always-On Recruiting with our AI Recruiting Agent', '$80'),
+            ('Always-On Recruiting with our AI Recruiting Agent', '$99'),
         )
         html = _read('hiring-club.html')
         for label, amount in rows:
