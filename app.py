@@ -24,19 +24,29 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 # northpointsearchgroup.com wins because it matches the brand people search
 # for, it is already what hundredx records as the firm's domain and what
 # candidate reference forms print, and Search Console shows it with the
-# larger share of traffic. northpointsg.com keeps serving the site and
-# keeps its own Search Console property; it just points here.
+# larger share of traffic. northpointsg.com and www.northpointsg.com now
+# 301 to this canonical host so the old domain stops serving a duplicate
+# site and sitemap.
 CANONICAL = os.environ.get(
     "CANONICAL_URL", "https://www.northpointsearchgroup.com").rstrip("/")
 
-# Still needed for robots.txt and sitemap.xml, which stay PER-HOST so each
-# verified property advertises its own sitemap. Only the canonical is shared.
+# Hosts that still serve robots.txt and sitemap.xml. northpointsg.com is
+# listed so a request that somehow skipped the 301 would still name itself;
+# live traffic on those hosts never reaches these routes.
 _SITE_HOSTS = {
     "northpointsg.com": "https://www.northpointsg.com",
     "www.northpointsg.com": "https://www.northpointsg.com",
     "northpointsearchgroup.com": "https://www.northpointsearchgroup.com",
     "www.northpointsearchgroup.com": "https://www.northpointsearchgroup.com",
 }
+
+# LEGACY_DOMAIN_REDIRECT_v1: every request on the old domain 301s to CANONICAL,
+# keeping the path and query string. Other hosts (the canonical domain, the
+# Render hostname, localhost) keep serving the site.
+_LEGACY_REDIRECT_HOSTS = frozenset({
+    "northpointsg.com",
+    "www.northpointsg.com",
+})
 
 # Only these kinds of files are served - never the site's own code or the git folder.
 _PUBLIC_EXT = {".html", ".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".ico",
@@ -60,10 +70,14 @@ _GA_SNIPPET = (
 _HEAD_OPEN = re.compile(r"<head\b[^>]*>", re.IGNORECASE)
 
 
+def _request_hostname() -> str:
+    """Host header without a port, lowercased."""
+    return (request.host or "").split(":")[0].lower()
+
+
 def _site_url() -> str:
     """The https address of the site the visitor asked for."""
-    host = (request.host or "").split(":")[0].lower()
-    return _SITE_HOSTS.get(host, CANONICAL)
+    return _SITE_HOSTS.get(_request_hostname(), CANONICAL)
 
 
 def _serve_text(filename: str, mimetype: str) -> Response:
@@ -112,7 +126,7 @@ def llms_txt():
 
 @app.route('/sitemap.xml')
 def sitemap():
-    """Every public page on the site, per host (each verified property advertises its own sitemap).
+    """Every public page on the site. Legacy northpointsg.com hosts 301 here first.
 
     SITEMAP_PAGES_v1 (2026-11): the site now has real inner pages (executive search by city and the
     marketing, sales and HR recruiting pages), so they are listed here. Pages are found by walking
@@ -298,6 +312,14 @@ def _redirect_keeping_query(target: str, code: int = 301):
     if qs:
         target += '?' + qs
     return redirect(target, code=code)
+
+
+@app.before_request
+def _redirect_legacy_hosts():
+    """301 northpointsg.com onto the canonical host, path and query intact."""
+    if _request_hostname() not in _LEGACY_REDIRECT_HOSTS:
+        return None
+    return _redirect_keeping_query(CANONICAL + request.path, code=301)
 
 
 @app.route('/hire-talent')
