@@ -123,25 +123,11 @@ class HiringClubPageTest(unittest.TestCase):
         # 100X drops notes with these as spam, so the summary we build must never add them.
         self.assertNotRegex(js, r'>>>|<<<|graph\.org')
 
-    def test_home_page_has_the_salary_slider(self):
-        # HOME_FEE_SLIDER_v1 (Gus 12-04): the same slider on the home page, run by the same script.
+    def test_home_page_has_no_price_promo(self):
+        # NO_HOME_PRICE_PROMO_v1 (Gus 12-29): "Remove the $99 a month promotions everywhere."
         html = self._get('/').get_data(as_text=True)
-        self.assertIn('id="pricing"', html)
-        self.assertIn('<input type="range" id="sal" min="30000" max="200000" step="1000" value="70000">', html)
-        for el in ('salOut', 'feeMem', 'feeStd', 'barMem', 'barStd', 'calcHires', 'answer', 'answerSub', 'tempLine', 'execLine'):
-            self.assertEqual(html.count(f'id="{el}"'), 1, el)
-        self.assertIn('Hiring in Atlanta? See matched candidates today. Have one working next week.', html)
-        self.assertIn('/css/hiring-club.css?v=4', html)
-        self.assertIn('/js/hiring-club.js?v=8', html)
-        self.assertIn('Start Your 14-Day Free Trial (No Card Needed)', html)
-        self.assertIn('The Hiring Club is $99 a month, or $990 a year (2 months free).', html)
-        self.assertNotIn('Take the 3-minute hiring check', html)
-        self.assertNotIn('See all three ways to hire', html)
-        self.assertNotIn('Get my hiring check', html)
-        self.assertIn('https://100xrecruiting.com/hiring-club/join', html)
-        self.assertEqual(html.count('data-carry'), 0)
-        self.assertNotIn('ask to join', html.lower())
-        self.assertNotIn('id="chkForm"', html)
+        for gone in ('$99', '$990', 'id="pricing"', 'id="join-the-club"', 'js/hiring-club.js'):
+            self.assertNotIn(gone, html)
 
     def test_slider_runs_without_the_hiring_check(self):
         # The home page has no hiring check, so the script must not stop before the slider is painted,
@@ -154,7 +140,7 @@ class HiringClubPageTest(unittest.TestCase):
         self.assertIn('new URLSearchParams(location.search)', js)
 
     def test_both_pages_load_the_same_versions(self):
-        for rel in ('index.html', 'hiring-club.html'):
+        for rel in ('hiring-club.html',):
             html = _read(rel)
             self.assertIn('/css/hiring-club.css?v=4', html, rel)
             self.assertIn('/js/hiring-club.js?v=8', html, rel)
