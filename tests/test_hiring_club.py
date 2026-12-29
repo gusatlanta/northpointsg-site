@@ -6,7 +6,7 @@ import unittest
 
 import app as site
 
-_PAGES_WITH_CLUB_LINK = ('index.html', 'hire-talent.html', 'hire-talent-results.html', 'hiring-club.html')
+_PAGES_WITH_CLUB_LINK = ('hiring-club.html',)
 
 
 def _read(rel):

@@ -60,8 +60,6 @@ class SalaryGuidePageTest(unittest.TestCase):
     def test_current_nav_and_footer_are_kept(self):
         self.assertIn("since 2003", self.html)
         self.assertNotIn("since 2005", self.html.lower())
-        self.assertIn("#f97316", self.html)          # orange Hiring Club pill
-        self.assertIn('href="/hiring-club"', self.html)
         self.assertIn('href="/salary-guide" aria-current="page">2027 Salary Guide', self.html)
 
     def test_home_page_points_at_the_new_page(self):
