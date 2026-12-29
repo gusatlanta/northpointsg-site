@@ -214,7 +214,7 @@ FOOTER = f"""<footer>
       <div class="footer-socials"><a href="https://www.linkedin.com/company/northpointsearchgroup/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">in</a></div>
     </div>
   </div>
-</footer>"""
+<p class="social-li" style="text-align:center;margin:14px 0 0;"><a href="https://www.linkedin.com/company/northpointsearchgroup/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">LinkedIn</a></p></footer>"""
 
 
 def form(inquiry: str) -> str:
