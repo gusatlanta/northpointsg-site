@@ -318,3 +318,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# SHORT_TITLES_v1: keep the titles this build writes short enough for Google
+if __name__ == "__main__":
+    import pathlib, subprocess, sys
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("short_titles.py")), str(pathlib.Path(__file__).resolve().parents[1])], check=True)
