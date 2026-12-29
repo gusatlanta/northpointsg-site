@@ -25,6 +25,16 @@
       SITE_KEY = new URLSearchParams(location.search).get('tskey') || SITE_KEY;
     }
   } catch (e) {}
+  // LEAD_MATH_v1 (Gus 12-29): lead forms also ask a small sum from 100X. The answer travels inside the
+  // box's field (token() adds it), so no form sends anything new. Not on the salary guide, and not on a
+  // form attached with {math: false}.
+  var MATH_URL = 'https://100xrecruiting.com/api/public/math-question';
+  try {
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      MATH_URL = new URLSearchParams(location.search).get('mathurl') || MATH_URL;
+    }
+  } catch (e) {}
+  var MATH_MSG = 'Please answer the math question, then send again.';
   var WAIT_MSG = 'Please complete the "Verify you are human" box above, then send again.';
   var LOAD_MSG = 'The "Verify you are human" box didn\'t load. Please refresh the page and try again.';
   var checks = [];
@@ -66,6 +76,39 @@
   }
   function show(c, text) { c.msg.textContent = text; c.msg.hidden = false; }
 
+  // If 100X can't be reached the question stays hidden and the form still sends: 100X decides.
+  function ask(c) {
+    if (!c.math) return;
+    var m = c.math;
+    fetch(MATH_URL, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.token) return;
+        m.token = j.token;
+        m.text.textContent = j.question;
+        m.input.value = '';
+        m.row.style.display = 'block';
+      })
+      .catch(function () {});
+  }
+  function mathRow() {
+    var row = document.createElement('label');
+    row.className = 'math-check';
+    row.style.cssText = 'display:none;margin:0 0 14px;font-weight:600;';
+    var text = document.createElement('span');
+    text.style.cssText = 'display:block;margin-bottom:4px;';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.inputMode = 'numeric';
+    input.autocomplete = 'off';
+    input.maxLength = 3;
+    input.style.cssText = 'width:110px;padding:8px 10px;border:1px solid #c7ced8;border-radius:8px;'
+      + 'font:inherit;background:#fff;color:#1d2226;';
+    row.appendChild(text);
+    row.appendChild(input);
+    return { row: row, text: text, input: input, token: '' };
+  }
+
   function attach(form, opts) {
     if (!form) return null;
     var had = find(form);
@@ -90,23 +133,35 @@
     msg.hidden = true;
     msg.style.cssText = 'color:#b42318;font-size:.88rem;font-weight:500;margin:-6px 0 12px;';
     var parent = before ? before.parentNode : form;
+    var math = null;
+    if (opts.math !== false && !/salary-guide/i.test(location.pathname)) {
+      math = mathRow();
+      parent.insertBefore(math.row, before);
+    }
     parent.insertBefore(box, before);
     parent.insertBefore(msg, before);
-    var c = { form: form, box: box, msg: msg, id: null, failed: null };
+    var c = { form: form, box: box, msg: msg, id: null, failed: null, math: math };
     checks.push(c);
+    ask(c);
     start();
     if (window.turnstile) render(c);
     return c;
   }
-  function token(form) {
-    var c = find(form);
+  function boxToken(c) {
     try { return (c && c.id != null && window.turnstile && window.turnstile.getResponse(c.id)) || ''; }
     catch (e) { return ''; }
+  }
+  function token(form) {
+    var c = find(form);
+    var t = boxToken(c);
+    if (t && c.math && c.math.token) t += '~math~' + c.math.token + '~' + c.math.input.value.trim();
+    return t;
   }
   function blocked(form) {
     var c = find(form);
     if (!c) return false;
-    if (!token(form) && c.id != null && !c.failed) { show(c, WAIT_MSG); return true; }
+    if (c.math && c.math.token && !c.math.input.value.trim()) { show(c, MATH_MSG); return true; }
+    if (!boxToken(c) && c.id != null && !c.failed) { show(c, WAIT_MSG); return true; }
     c.msg.hidden = true;
     return false;
   }
@@ -114,8 +169,9 @@
     var c = find(form);
     if (!c) return false;
     try { if (c.id != null && window.turnstile) window.turnstile.reset(c.id); } catch (e) {}
+    ask(c);   // a new sum for the next send
     if (json && json.error === 'human_check') {
-      show(c, c.failed ? LOAD_MSG : (json.message || WAIT_MSG));
+      show(c, c.failed && json.reason !== 'math' ? LOAD_MSG : (json.message || WAIT_MSG));
       return true;
     }
     return false;
