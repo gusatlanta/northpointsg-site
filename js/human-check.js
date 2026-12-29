@@ -26,7 +26,7 @@
     }
   } catch (e) {}
   // LEAD_MATH_v1 (Gus 12-29): lead forms also ask a small sum from 100X. The answer travels inside the
-  // box's field (token() adds it), so no form sends anything new. Not on the salary guide, and not on a
+  // box's field (token() adds it), so no form sends anything new. Not on a
   // form attached with {math: false}.
   var MATH_URL = 'https://100xrecruiting.com/api/public/math-question';
   try {
@@ -134,7 +134,7 @@
     msg.style.cssText = 'color:#b42318;font-size:.88rem;font-weight:500;margin:-6px 0 12px;';
     var parent = before ? before.parentNode : form;
     var math = null;
-    if (opts.math !== false && !/salary-guide/i.test(location.pathname)) {
+    if (opts.math !== false) {   // the salary guide asks it too (LEAD_MATH_v2)
       math = mathRow();
       parent.insertBefore(math.row, before);
     }
