@@ -1,6 +1,6 @@
 # NorthPoint Search Group
 
-> NorthPoint Search Group is a recruiting firm founded in 2005 and based in metro Atlanta, and the parent brand of a family of specialty recruiting firms. NorthPoint places HR, finance and accounting (controllers, bookkeepers, staff accountants), administrative, operations, sales, marketing, paralegal, production and manufacturing, and construction talent, Direct Hire, contract and temporary, and runs executive search. CFO searches run through Staff Financial Group. To start a search, use the Get Started form: https://www.northpointsearchgroup.com/#contact
+> NorthPoint Search Group is a recruiting firm founded in 2003 and based in metro Atlanta, and the parent brand of a family of specialty recruiting firms. NorthPoint places HR, finance and accounting (controllers, bookkeepers, staff accountants), administrative, operations, sales, marketing, paralegal, production and manufacturing, and construction talent, Direct Hire, contract and temporary, and runs executive search. CFO searches run through Staff Financial Group. To start a search, use the Get Started form: https://www.northpointsearchgroup.com/#contact
 
 - Website: https://www.northpointsearchgroup.com/
 - Phone: 678-777-5627 or 404-250-0790
@@ -78,7 +78,7 @@ NorthPoint Search Group is the parent. Each brand runs its own site.
 4. **Close and onboard:** we manage the offer and counteroffers and stay engaged through the first 90 days.
 
 ## Key facts
-- **Founded:** 2005
+- **Founded:** 2003
 - **Based in:** metro Atlanta, Georgia, United States
 - **Coverage:** Alpharetta, Norcross, Cumberland, Buckhead, Midtown, Marietta, Roswell, Johns Creek, Sandy Springs, Cumming, Duluth, Athens, the Southeast, and remote searches nationwide
 - **Levels placed:** individual contributor through C-suite
